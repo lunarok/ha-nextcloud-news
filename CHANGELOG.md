@@ -3,6 +3,34 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 1.0.0 (2026-12-14)
+
+### English
+
+#### New features
+
+- First stable version: config flow, sensors (including per folder), binary sensors, actions, events, keywords, repairs, person link and Lovelace card.
+- FAQ: how to send a phone notification for a keyword.
+
+#### Fixes
+
+- The Reconfigure form no longer says the server address can change: only its form can (trailing slash, `index.php`). For another server or username, add a new account.
+- Diagnostics also remove the keywords.
+- Documentation: README and indexes list every feature, troubleshooting mentions repairs, French folder sensor example uses the real entity ID.
+
+### Français
+
+#### Nouveautés
+
+- Première version stable : configuration par l'interface, capteurs (dont par dossier), capteurs binaires, actions, événements, mots-clés, réparations, lien avec une personne et carte Lovelace.
+- FAQ : comment envoyer une notification sur le téléphone pour un mot-clé.
+
+#### Corrections
+
+- Le formulaire Reconfigurer n'annonce plus que l'adresse du serveur peut changer : seule sa forme le peut (barre finale, `index.php`). Pour un autre serveur ou un autre utilisateur, ajoutez un nouveau compte.
+- Les diagnostics retirent aussi les mots-clés.
+- Documentation : le README et les sommaires listent toutes les fonctions, le dépannage parle des réparations, l'exemple de capteur par dossier en français utilise le vrai identifiant d'entité.
+
 ## 0.3.0 (2026-12-14)
 
 ### English
