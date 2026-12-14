@@ -3,6 +3,26 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.0.2 (2026-12-14)
+
+### English
+
+#### New features
+- Connection check when adding an account, with clear errors (server unreachable, credentials refused, News app missing, version too old); reauthentication and reconfiguration.
+- Options: update interval, number of feeds in the summary, unread alert threshold.
+- Sensors: unread articles, busiest feeds (full list and summary in attributes), starred articles, number of feeds, News version.
+- Binary sensors: above the unread threshold, feeds in error, News health (cron warning).
+- Diagnostics with secrets and feed details redacted.
+
+### Français
+
+#### Nouveautés
+- Vérification de la connexion à l'ajout d'un compte, avec des erreurs claires (serveur injoignable, identifiants refusés, application News absente, version trop ancienne) ; réauthentification et reconfiguration.
+- Options : fréquence de mise à jour, nombre de flux dans le résumé, seuil d'alerte de non lus.
+- Capteurs : articles non lus, flux les plus chargés (liste complète et résumé en attributs), articles favoris, nombre de flux, version de News.
+- Capteurs binaires : au-dessus du seuil de non lus, flux en erreur, santé de News (avertissement cron).
+- Diagnostics avec secrets et détails des flux masqués.
+
 ## 0.0.1 (2026-12-14)
 
 ### English
