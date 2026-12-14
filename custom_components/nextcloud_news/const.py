@@ -21,3 +21,15 @@ SUMMARY_SEPARATOR: Final = " · "
 
 # API v1-3 is the gate; this only refuses versions that are far too old.
 MIN_NEWS_VERSION: Final = "15.0.0"
+
+# Latest unread items read at each update (latest article sensor, new items event).
+LATEST_ITEMS: Final = 20
+
+EVENT_NEW_ITEMS: Final = f"{DOMAIN}_new_items"
+EVENT_FEED_ERROR: Final = f"{DOMAIN}_feed_error"
+
+SERVICE_MARK_READ: Final = "mark_read"
+SERVICE_GET_ITEMS: Final = "get_items"
+SERVICE_STAR: Final = "star"
+SERVICE_UNSTAR: Final = "unstar"
+SERVICE_REFRESH: Final = "refresh"

@@ -40,6 +40,12 @@ async def test_sensors(hass: HomeAssistant) -> None:
     assert len(busiest.attributes["feeds"]) == 4
 
     assert hass.states.get("sensor.nextcloud_news_alice_starred_articles").state == "3"
+    latest = hass.states.get("sensor.nextcloud_news_alice_latest_article")
+    assert latest.state == "Newest article"
+    assert latest.attributes["feed"] == "Example News"
+    assert latest.attributes["url"] == "https://news.example.com/a/1200"
+    assert latest.attributes["published"] == "2025-12-14T08:13:20+00:00"
+    assert latest.attributes["id"] == 1200
     assert hass.states.get("sensor.nextcloud_news_alice_feeds").state == "5"
 
 
@@ -100,6 +106,7 @@ async def test_no_unread_and_unavailable(
     aioclient_mock.get(f"{API_V13}/status", json=load_fixture("status.json"))
     aioclient_mock.get(f"{API_V13}/feeds", json=feeds)
     aioclient_mock.get(f"{API_V13}/folders", json=load_fixture("folders.json"))
+    aioclient_mock.get(f"{API_V13}/items", json={"items": []})
     await init_integration.runtime_data.async_refresh()
     await hass.async_block_till_done()
 
@@ -108,11 +115,13 @@ async def test_no_unread_and_unavailable(
     assert busiest.state == "unknown"
     assert busiest.attributes["feeds"] == []
     assert busiest.attributes["summary"] == ""
+    assert hass.states.get("sensor.nextcloud_news_alice_latest_article").state == "unknown"
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(f"{API_V13}/status", status=500)
     aioclient_mock.get(f"{API_V13}/feeds", status=500)
     aioclient_mock.get(f"{API_V13}/folders", status=500)
+    aioclient_mock.get(f"{API_V13}/items", status=500)
     await init_integration.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get("sensor.nextcloud_news_alice_unread_articles").state == STATE_UNAVAILABLE

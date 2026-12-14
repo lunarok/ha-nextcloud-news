@@ -1,0 +1,6 @@
+{
+  "items": [
+    {"id": 1200, "guid": "g1200", "guidHash": "h1200", "url": "https://news.example.com/a/1200", "title": "Newest article", "author": "Jane Doe", "pubDate": 1765700000, "body": "<p>Body</p>", "enclosureMime": null, "enclosureLink": null, "mediaThumbnail": null, "mediaDescription": null, "feedId": 10, "unread": true, "starred": false, "rtl": false, "lastModified": 1765700100, "fingerprint": "f1200"},
+    {"id": 1150, "guid": "g1150", "guidHash": "h1150", "url": "https://blog.example.org/p/1150", "title": "Older post", "author": null, "pubDate": 1765600000, "body": "<p>Body</p>", "enclosureMime": null, "enclosureLink": null, "mediaThumbnail": null, "mediaDescription": null, "feedId": 11, "unread": true, "starred": true, "rtl": false, "lastModified": 1765600100, "fingerprint": "f1150"}
+  ]
+}
