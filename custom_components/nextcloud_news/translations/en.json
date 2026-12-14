@@ -3,24 +3,150 @@
     "step": {
       "user": {
         "title": "Connect to Nextcloud News",
-        "description": "Use a Nextcloud app password (Personal settings → Security), not your account password.",
+        "description": "Use a Nextcloud app password, not your account password. The News app {min_version} or later must be enabled for this user.",
         "data": {
           "url": "Nextcloud URL",
           "username": "Username",
+          "password": "App password",
+          "verify_ssl": "Verify the SSL certificate"
+        },
+        "data_description": {
+          "url": "Address of your Nextcloud server, for example {example_url}. A path such as /nextcloud is kept; index.php is removed.",
+          "username": "Your Nextcloud username (login name).",
+          "password": "An app password created in Nextcloud for Home Assistant (Personal settings → Security → Devices & sessions).",
+          "verify_ssl": "Turn off only for a server with a self-signed certificate."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Nextcloud News",
+        "description": "Change the address, the app password or the certificate check. The username cannot change: add another account instead.",
+        "data": {
+          "url": "Nextcloud URL",
+          "username": "Username",
+          "password": "App password",
+          "verify_ssl": "Verify the SSL certificate"
+        },
+        "data_description": {
+          "url": "Address of your Nextcloud server, for example {example_url}. A path such as /nextcloud is kept; index.php is removed.",
+          "username": "Your Nextcloud username (login name).",
+          "password": "An app password created in Nextcloud for Home Assistant (Personal settings → Security → Devices & sessions).",
+          "verify_ssl": "Turn off only for a server with a self-signed certificate."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nextcloud News: new app password",
+        "description": "Nextcloud refused the app password of {username} on {url}. Create a new app password in Nextcloud and enter it here.",
+        "data": {
           "password": "App password"
         },
         "data_description": {
-          "url": "Address of your Nextcloud server, for example {example_url}.",
-          "username": "Your Nextcloud username.",
-          "password": "An app password created in Nextcloud for Home Assistant."
+          "password": "An app password created in Nextcloud for Home Assistant (Personal settings → Security → Devices & sessions)."
         }
       }
     },
     "error": {
-      "invalid_url": "Invalid URL: it must start with http:// or https://."
+      "invalid_url": "Invalid URL: it must start with http:// or https://.",
+      "cannot_connect": "Cannot connect to the server. Check the address, the certificate and the reverse proxy.",
+      "invalid_auth": "Nextcloud refused the username or the app password.",
+      "news_not_found": "The News app was not found: check that it is installed and enabled for this user.",
+      "unsupported_version": "This version of the News app is too old: update it to {min_version} or later.",
+      "unknown": "Unexpected error, see the Home Assistant logs."
     },
     "abort": {
-      "already_configured": "This Nextcloud account is already configured."
+      "already_configured": "This Nextcloud account is already configured.",
+      "reauth_successful": "The app password was updated.",
+      "reconfigure_successful": "The account was reconfigured.",
+      "wrong_account": "This is another Nextcloud account: the server and the username must stay the same. Add it as a new account instead."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nextcloud News options",
+        "data": {
+          "scan_interval": "Update interval",
+          "top_feeds": "Busiest feeds in the summary",
+          "threshold": "Unread alert threshold"
+        },
+        "data_description": {
+          "scan_interval": "Minutes between two updates (15 by default).",
+          "top_feeds": "Number of feeds in the summary attribute of the busiest feeds sensor (5 by default).",
+          "threshold": "The above threshold sensor turns on when unread articles exceed this number (50 by default)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Unread articles",
+        "unit_of_measurement": "articles"
+      },
+      "busiest_feeds": {
+        "name": "Busiest feeds",
+        "state_attributes": {
+          "feeds": {
+            "name": "Feeds"
+          },
+          "summary": {
+            "name": "Summary"
+          }
+        }
+      },
+      "starred": {
+        "name": "Starred articles",
+        "unit_of_measurement": "articles"
+      },
+      "feeds": {
+        "name": "Feeds",
+        "unit_of_measurement": "feeds"
+      },
+      "news_version": {
+        "name": "News version"
+      }
+    },
+    "binary_sensor": {
+      "above_threshold": {
+        "name": "Above threshold",
+        "state_attributes": {
+          "threshold": {
+            "name": "Threshold"
+          }
+        }
+      },
+      "feeds_in_error": {
+        "name": "Feeds in error",
+        "state_attributes": {
+          "feeds": {
+            "name": "Feeds"
+          }
+        }
+      },
+      "news_health": {
+        "name": "News health",
+        "state_attributes": {
+          "cron_misconfigured": {
+            "name": "Cron misconfigured"
+          },
+          "db_charset_incorrect": {
+            "name": "Incorrect database charset"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Nextcloud refused the app password."
+    },
+    "news_not_found": {
+      "message": "The News app was not found on the Nextcloud server."
+    },
+    "cannot_connect": {
+      "message": "Cannot connect to Nextcloud News: {error}"
+    },
+    "unexpected_error": {
+      "message": "Unexpected error from Nextcloud News: {error}"
     }
   }
 }

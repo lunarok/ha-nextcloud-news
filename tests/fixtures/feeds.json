@@ -1,0 +1,11 @@
+{
+  "starredCount": 3,
+  "newestItemId": 1200,
+  "feeds": [
+    {"id": 10, "url": "https://news.example.com/feed.xml", "title": "Example News", "faviconLink": "https://news.example.com/favicon.ico", "added": 1700000000, "folderId": 2, "unreadCount": 5, "ordering": 0, "link": "https://news.example.com/", "pinned": false, "updateErrorCount": 0, "lastUpdateError": null},
+    {"id": 11, "url": "https://blog.example.org/rss", "title": "Example Blog", "faviconLink": null, "added": 1700000001, "folderId": 1, "unreadCount": 3, "ordering": 0, "link": "https://blog.example.org/", "pinned": true, "updateErrorCount": 0, "lastUpdateError": null},
+    {"id": 12, "url": "https://linux.example.net/atom", "title": "Linux Weekly", "faviconLink": null, "added": 1700000002, "folderId": 1, "unreadCount": 3, "ordering": 0, "link": "https://linux.example.net/", "pinned": false, "updateErrorCount": 0, "lastUpdateError": null},
+    {"id": 13, "url": "https://broken.example.com/feed", "title": "Broken Feed", "faviconLink": null, "added": 1700000003, "folderId": null, "unreadCount": 1, "ordering": 0, "link": null, "pinned": false, "updateErrorCount": 12, "lastUpdateError": "cURL error 6: Could not resolve host"},
+    {"id": 14, "url": "https://quiet.example.com/feed", "title": "Quiet Feed", "faviconLink": null, "added": 1700000004, "folderId": 0, "unreadCount": 0, "ordering": 0, "link": "https://quiet.example.com/", "pinned": false, "updateErrorCount": 0, "lastUpdateError": null}
+  ]
+}

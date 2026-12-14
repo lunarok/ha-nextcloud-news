@@ -1,22 +1,34 @@
-"""The Nextcloud News integration.
-
-This is the project skeleton: the config entry is accepted and unloaded,
-but no API client, coordinator or platform is set up yet.
-"""
+"""The Nextcloud News integration."""
 
 from __future__ import annotations
 
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import Platform
+from homeassistant.const import (
+    CONF_PASSWORD,
+    CONF_URL,
+    CONF_USERNAME,
+    CONF_VERIFY_SSL,
+    Platform,
+)
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-PLATFORMS: list[Platform] = []
+from .api import NextcloudNewsClient
+from .coordinator import NextcloudNewsConfigEntry, NextcloudNewsCoordinator
 
-type NextcloudNewsConfigEntry = ConfigEntry[None]
+PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: NextcloudNewsConfigEntry) -> bool:
     """Set up Nextcloud News from a config entry."""
+    client = NextcloudNewsClient(
+        async_get_clientsession(hass, verify_ssl=entry.data.get(CONF_VERIFY_SSL, True)),
+        entry.data[CONF_URL],
+        entry.data[CONF_USERNAME],
+        entry.data[CONF_PASSWORD],
+    )
+    coordinator = NextcloudNewsCoordinator(hass, entry, client)
+    await coordinator.async_config_entry_first_refresh()
+    entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
