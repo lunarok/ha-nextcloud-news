@@ -14,12 +14,15 @@ pour marquer les articles comme lus, les mettre en favoris ou les lire dans un s
 ## Fonctions
 
 - **Capteurs** : articles non lus (statistiques long terme), flux les plus chargés (liste complète et
-  résumé `Titre (n) · Titre (n)`), dernier article, articles favoris.
+  résumé `Titre (n) · Titre (n)`), dernier article, articles favoris, non lus par dossier (option).
 - **Capteurs binaires** : au-dessus d'un seuil de non lus, flux en erreur (avec la dernière erreur),
   santé de News.
 - **Actions** : `mark_read` (flux, dossier, articles ou tout), `star` / `unstar`, `get_items`
   (réponse avec titres, flux, liens, dates), `rename_feed`, `refresh`.
-- **Événements** : `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
+- **Événements** : `nextcloud_news_new_items`, `nextcloud_news_feed_error`,
+  `nextcloud_news_keyword_found`.
+- **Mots-clés** surveillés dans le titre des nouveaux articles, avec notification au choix.
+- **Réparations** pour les flux qui échouent sans cesse.
 - Configuration par l'interface avec vérification de la connexion, réauthentification,
   reconfiguration, options, diagnostics.
 - Anglais et français.

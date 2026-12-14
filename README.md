@@ -13,11 +13,14 @@ articles, and actions to mark articles as read, star them or read them in a scri
 ## Features
 
 - **Sensors**: unread articles (long-term statistics), busiest feeds (full list and a
-  `Title (n) · Title (n)` summary), latest article, starred articles.
+  `Title (n) · Title (n)` summary), latest article, starred articles, unread per folder (option).
 - **Binary sensors**: above an unread threshold, feeds in error (with the last error), News health.
 - **Actions**: `mark_read` (feed, folder, articles or everything), `star` / `unstar`, `get_items`
   (response with titles, feeds, links, dates), `rename_feed`, `refresh`.
-- **Events**: `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
+- **Events**: `nextcloud_news_new_items`, `nextcloud_news_feed_error`,
+  `nextcloud_news_keyword_found`.
+- **Keywords** watched in new article titles, with an optional notification.
+- **Repairs** for feeds that keep failing.
 - Config flow with connection check, reauthentication, reconfiguration, options, diagnostics.
 - English and French.
 

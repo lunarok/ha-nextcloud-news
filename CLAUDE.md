@@ -38,9 +38,9 @@ Nextcloud GmbH; do not use the Nextcloud logo.
 - Translations: `strings.json` is the reference; `translations/en.json` and
   `translations/fr.json` must have exactly the same keys (CI checks it). Every
   config flow field has a `data_description` in both languages.
-- News API: `https://<nextcloud>/index.php/apps/news/api/v1-3` (fall back to
-  `v1-2`), Basic auth with a Nextcloud app password. It must work behind a
-  reverse proxy.
+- News API: `https://<nextcloud>/index.php/apps/news/api/v1-3` only (v1-2
+  uses other methods and bodies for writes), Basic auth with a Nextcloud app
+  password. It must work behind a reverse proxy.
 
 ## Versions, pull requests and releases
 

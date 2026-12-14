@@ -12,11 +12,18 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import CONF_TOP_FEEDS, DEFAULT_TOP_FEEDS, SUMMARY_SEPARATOR
-from .coordinator import NewsData, NextcloudNewsConfigEntry
+from .const import (
+    CONF_FOLDER_SENSORS,
+    CONF_TOP_FEEDS,
+    DEFAULT_FOLDER_SENSORS,
+    DEFAULT_TOP_FEEDS,
+    SUMMARY_SEPARATOR,
+)
+from .coordinator import NewsData, NextcloudNewsConfigEntry, NextcloudNewsCoordinator
 from .entity import NextcloudNewsEntity
 
 PARALLEL_UPDATES = 0
@@ -113,6 +120,44 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     async_add_entities(NewsSensor(coordinator, description) for description in SENSORS)
 
+    registry = er.async_get(hass)
+    prefix = f"{entry.entry_id}_{FOLDER_KEY}_"
+    if not entry.options.get(CONF_FOLDER_SENSORS, DEFAULT_FOLDER_SENSORS):
+        _remove_folder_entities(registry, entry.entry_id, prefix, keep=set())
+        return
+
+    added: set[int] = set()
+
+    @callback
+    def _sync_folders() -> None:
+        folders = coordinator.data.folders if coordinator.data else {}
+        new = [folder_id for folder_id in folders if folder_id not in added]
+        if new:
+            added.update(new)
+            async_add_entities(FolderSensor(coordinator, folder_id) for folder_id in new)
+        gone = added - folders.keys()
+        if gone:
+            added.difference_update(gone)
+        _remove_folder_entities(
+            registry, entry.entry_id, prefix, keep={f"{prefix}{i}" for i in folders}
+        )
+
+    _sync_folders()
+    entry.async_on_unload(coordinator.async_add_listener(_sync_folders))
+
+
+def _remove_folder_entities(
+    registry: er.EntityRegistry, entry_id: str, prefix: str, keep: set[str]
+) -> None:
+    """Remove the folder sensors of deleted folders (or all, when disabled)."""
+    for entity in er.async_entries_for_config_entry(registry, entry_id):
+        if (
+            entity.domain == "sensor"
+            and entity.unique_id.startswith(prefix)
+            and entity.unique_id not in keep
+        ):
+            registry.async_remove(entity.entity_id)
+
 
 class NewsSensor(NextcloudNewsEntity, SensorEntity):
     """A Nextcloud News sensor."""
@@ -136,3 +181,54 @@ class NewsSensor(NextcloudNewsEntity, SensorEntity):
             return None
         top = self.coordinator.config_entry.options.get(CONF_TOP_FEEDS, DEFAULT_TOP_FEEDS)
         return self.entity_description.attributes_fn(self.coordinator.data, top)
+
+
+FOLDER_KEY = "folder"
+
+
+class FolderSensor(NextcloudNewsEntity, SensorEntity):
+    """Unread articles of one folder."""
+
+    _attr_translation_key = "folder_unread"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"feeds"})
+
+    def __init__(self, coordinator: NextcloudNewsCoordinator, folder_id: int) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, SensorEntityDescription(key=f"{FOLDER_KEY}_{folder_id}"))
+        self.folder_id = folder_id
+        self._attr_translation_placeholders = {"folder": self._folder_name}
+
+    @property
+    def _folder_name(self) -> str:
+        data = self.coordinator.data
+        return data.folders.get(self.folder_id, str(self.folder_id)) if data else ""
+
+    @property
+    def available(self) -> bool:
+        """Return False once the folder is gone."""
+        data = self.coordinator.data
+        return super().available and data is not None and self.folder_id in data.folders
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the unread articles of the folder."""
+        if not self.available:
+            return None
+        return sum(
+            feed.unread for feed in self.coordinator.data.feeds if feed.folder_id == self.folder_id
+        )
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return the feeds of the folder with unread articles."""
+        if not self.available:
+            return None
+        return {
+            "folder_id": self.folder_id,
+            "feeds": [
+                {"title": feed.title, "unread": feed.unread}
+                for feed in self.coordinator.data.busiest_feeds
+                if feed.folder_id == self.folder_id
+            ],
+        }

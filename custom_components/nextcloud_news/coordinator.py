@@ -5,11 +5,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import logging
+import re
 from typing import Any
+import unicodedata
 
+from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_URL
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -22,10 +28,16 @@ from .api import (
     async_fetch_all,
 )
 from .const import (
+    CONF_ERROR_THRESHOLD,
+    CONF_KEYWORD_NOTIFY,
+    CONF_KEYWORDS,
     CONF_SCAN_INTERVAL,
+    DEFAULT_ERROR_THRESHOLD,
+    DEFAULT_KEYWORD_NOTIFY,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     EVENT_FEED_ERROR,
+    EVENT_KEYWORD_FOUND,
     EVENT_NEW_ITEMS,
     LATEST_ITEMS,
 )
@@ -48,6 +60,36 @@ def clean_title(title: str) -> str:
         if first and first == second:
             return first
     return text
+
+
+def normalize(text: str) -> str:
+    """Return text in lower case and without accents, for keyword matching."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def parse_keywords(value: str) -> list[str]:
+    """Split the keywords option (commas or new lines) into unique keywords."""
+    keywords: list[str] = []
+    for raw in re.split(r"[,\n;]", value or ""):
+        keyword = " ".join(raw.split())
+        if keyword and normalize(keyword) not in {normalize(k) for k in keywords}:
+            keywords.append(keyword)
+    return keywords
+
+
+def find_keyword(keywords: list[str], text: str) -> str | None:
+    """Return the first keyword found as a whole word in the text."""
+    haystack = normalize(text)
+    for keyword in keywords:
+        if re.search(rf"(?<!\w){re.escape(normalize(keyword))}(?!\w)", haystack):
+            return keyword
+    return None
+
+
+def issue_id(entry_id: str, feed_id: int) -> str:
+    """Return the repair issue ID of a failing feed."""
+    return f"feed_error_{entry_id}_{feed_id}"
 
 
 @dataclass(slots=True, frozen=True)
@@ -188,6 +230,7 @@ class NextcloudNewsCoordinator(DataUpdateCoordinator[NewsData]):
             update_interval=timedelta(minutes=minutes),
         )
         self.client = client
+        self._issue_feeds: set[int] = set()
 
     async def _async_update_data(self) -> NewsData:
         """Fetch the data."""
@@ -224,11 +267,86 @@ class NextcloudNewsCoordinator(DataUpdateCoordinator[NewsData]):
             newest_item_id=feeds.newest_item_id,
             latest_items=[Item.from_api(item, feeds_by_id) for item in items],
         )
+        self._update_issues(data)
         if self.data is not None:
-            self._fire_events(self.data, data)
+            await self._async_fire_events(self.data, data)
         return data
 
-    def _fire_events(self, old: NewsData, new: NewsData) -> None:
+    def _update_issues(self, data: NewsData) -> None:
+        """Create a repair issue for each feed failing too often, delete the others."""
+        entry = self.config_entry
+        threshold = entry.options.get(CONF_ERROR_THRESHOLD, DEFAULT_ERROR_THRESHOLD)
+        failing = {feed.id: feed for feed in data.feeds if feed.errors >= threshold}
+        for feed in failing.values():
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                issue_id(entry.entry_id, feed.id),
+                is_fixable=False,
+                is_persistent=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="feed_error",
+                translation_placeholders={
+                    "title": feed.title,
+                    "errors": str(feed.errors),
+                    "last_error": feed.last_error or "-",
+                    "url": feed.url or "-",
+                    "account": entry.title,
+                },
+                learn_more_url=self._feed_url(feed.id),
+            )
+        known = self._issue_feeds
+        for feed_id in known - failing.keys():
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id(entry.entry_id, feed_id))
+        self._issue_feeds = set(failing)
+
+    def _feed_url(self, feed_id: int) -> str:
+        """Return the URL of a feed in the News web interface."""
+        base = str(self.config_entry.data[CONF_URL]).rstrip("/")
+        return f"{base}/index.php/apps/news/feed/{feed_id}"
+
+    async def _async_check_keywords(self, fresh: list[Item]) -> None:
+        """Fire an event and notify for fresh items whose title has a keyword."""
+        keywords = parse_keywords(self.config_entry.options.get(CONF_KEYWORDS, ""))
+        if not keywords:
+            return
+        matches = []
+        for item in fresh:
+            if keyword := find_keyword(keywords, item.title):
+                matches.append((keyword, item))
+                self.hass.bus.async_fire(
+                    EVENT_KEYWORD_FOUND,
+                    {
+                        "config_entry_id": self.config_entry.entry_id,
+                        "keyword": keyword,
+                        "item": item.as_dict(),
+                    },
+                )
+        if matches and self.config_entry.options.get(CONF_KEYWORD_NOTIFY, DEFAULT_KEYWORD_NOTIFY):
+            await self._async_notify(matches)
+
+    async def _async_notify(self, matches: list[tuple[str, Item]]) -> None:
+        """Send one persistent notification listing the matching articles."""
+        translations = await async_get_translations(
+            self.hass, self.hass.config.language, "exceptions", {DOMAIN}
+        )
+        key = f"component.{DOMAIN}.exceptions.keyword_notification_title.message"
+        title = translations.get(key, "Nextcloud News: {count} article(s)").replace(
+            "{count}", str(len(matches))
+        )
+        lines = []
+        for keyword, item in matches:
+            text = f"[{item.title}]({item.url})" if item.url else item.title
+            source = f" ({item.feed})" if item.feed else ""
+            lines.append(f"- **{keyword}**: {text}{source}")
+        persistent_notification.async_create(
+            self.hass,
+            "\n".join(lines),
+            title=title,
+            notification_id=f"{DOMAIN}_keywords_{self.config_entry.entry_id}",
+        )
+
+    async def _async_fire_events(self, old: NewsData, new: NewsData) -> None:
         """Fire events for new unread items and for feeds that start failing."""
         entry_id = self.config_entry.entry_id
         if old.newest_item_id is not None:
@@ -236,6 +354,7 @@ class NextcloudNewsCoordinator(DataUpdateCoordinator[NewsData]):
                 item for item in new.latest_items if item.unread and item.id > old.newest_item_id
             ]
             if fresh:
+                await self._async_check_keywords(fresh)
                 self.hass.bus.async_fire(
                     EVENT_NEW_ITEMS,
                     {

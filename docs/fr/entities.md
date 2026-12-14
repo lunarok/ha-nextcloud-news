@@ -18,6 +18,15 @@ Les identifiants ci-dessous supposent le nom d'appareil par défaut `Nextcloud N
 Les titres de flux qu'un site répète deux fois (« SiteSite ») sont affichés une seule fois. Pour changer
 un titre pour de bon, utilisez [rename_feed](actions.md#renommer-un-flux).
 
+## Capteurs par dossier
+
+Avec l'option *Capteurs par dossier*, chaque dossier de News a un capteur d'articles non lus, par
+exemple `sensor.nextcloud_news_alice_non_lus_tech` pour un dossier nommé « Tech » : son état est le
+nombre de non lus des flux du dossier (`measurement`), ses attributs sont `folder_id` et `feeds`
+(`title`, `unread`, non enregistré). Les capteurs des nouveaux dossiers apparaissent à la mise à jour
+suivante, ceux des dossiers supprimés sont retirés. Les flux hors dossier ne comptent que dans
+*Articles non lus*.
+
 ## Capteurs binaires
 
 | Entité | Allumé quand | Attributs |
@@ -32,6 +41,7 @@ un titre pour de bon, utilisez [rename_feed](actions.md#renommer-un-flux).
 |---|---|---|
 | `nextcloud_news_new_items` | Une mise à jour trouve des articles non lus plus récents que la précédente (parmi les 20 plus récents). | `config_entry_id`, `count`, `feeds` (titres), `items` (mêmes champs que [get_items](actions.md#lire-des-articles)). |
 | `nextcloud_news_feed_error` | Un flux passe de 0 à 1 erreur de mise à jour ou plus. | `config_entry_id`, `feed_id`, `title`, `url`, `errors`, `last_error`. |
+| `nextcloud_news_keyword_found` | Un nouvel article non lu a un [mot-clé](configuration.md#mots-clés) dans son titre (un événement par article). | `config_entry_id`, `keyword`, `item` (mêmes champs que [get_items](actions.md#lire-des-articles)). |
 
 Aucun événement n'est émis à la première mise à jour après un démarrage.
 
