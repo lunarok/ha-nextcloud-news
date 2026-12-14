@@ -48,6 +48,19 @@ def _feed_attributes(data: NewsData, top: int) -> dict[str, Any]:
     }
 
 
+def _latest_attributes(data: NewsData, top: int) -> dict[str, Any]:
+    if not data.latest_items:
+        return {}
+    item = data.latest_items[0]
+    return {
+        "id": item.id,
+        "feed": item.feed,
+        "url": item.url,
+        "author": item.author,
+        "published": item.published.isoformat() if item.published else None,
+    }
+
+
 SENSORS: tuple[NewsSensorEntityDescription, ...] = (
     NewsSensorEntityDescription(
         key="unread",
@@ -61,6 +74,12 @@ SENSORS: tuple[NewsSensorEntityDescription, ...] = (
         value_fn=lambda data: data.busiest_feeds[0].title if data.busiest_feeds else None,
         attributes_fn=_feed_attributes,
         unrecorded_attributes=frozenset({"feeds", "summary"}),
+    ),
+    NewsSensorEntityDescription(
+        key="latest_article",
+        translation_key="latest_article",
+        value_fn=lambda data: data.latest_items[0].title[:255] if data.latest_items else None,
+        attributes_fn=_latest_attributes,
     ),
     NewsSensorEntityDescription(
         key="starred",

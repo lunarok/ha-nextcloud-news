@@ -7,7 +7,8 @@ app: unread articles, feeds and folders, feeds in error, latest articles, and ac
 as read. It comes with its own Lovelace card.
 
 > **Status: in development.** Available now: unread articles, busiest feeds, starred articles, feeds in
-> error, unread threshold and News health. Actions, the Lovelace card and the documentation come next.
+> error, unread threshold, News health, latest article, actions and events. The Lovelace card and the
+> documentation come next.
 
 > This project is not affiliated with or endorsed by Nextcloud GmbH.
 

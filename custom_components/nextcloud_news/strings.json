@@ -93,6 +93,26 @@
           }
         }
       },
+      "latest_article": {
+        "name": "Latest article",
+        "state_attributes": {
+          "id": {
+            "name": "ID"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "url": {
+            "name": "Link"
+          },
+          "author": {
+            "name": "Author"
+          },
+          "published": {
+            "name": "Published"
+          }
+        }
+      },
       "starred": {
         "name": "Starred articles",
         "unit_of_measurement": "articles"
@@ -135,7 +155,136 @@
       }
     }
   },
+  "selector": {
+    "item_type": {
+      "options": {
+        "unread": "Unread articles",
+        "starred": "Starred articles",
+        "all": "All articles",
+        "feed": "One feed",
+        "folder": "One folder"
+      }
+    }
+  },
+  "services": {
+    "mark_read": {
+      "name": "Mark as read",
+      "description": "Marks articles as read: a feed, a folder, a list of articles, or everything. Give exactly one of them.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. Optional when there is only one."
+        },
+        "feed": {
+          "name": "Feed",
+          "description": "Feed ID or exact title."
+        },
+        "folder": {
+          "name": "Folder",
+          "description": "Folder ID or exact name."
+        },
+        "item_ids": {
+          "name": "Article IDs",
+          "description": "List of article IDs, as returned by get_items."
+        },
+        "all": {
+          "name": "Everything",
+          "description": "Mark every article of the account as read."
+        }
+      }
+    },
+    "star": {
+      "name": "Star",
+      "description": "Stars articles.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. Optional when there is only one."
+        },
+        "item_ids": {
+          "name": "Article IDs",
+          "description": "List of article IDs, as returned by get_items."
+        }
+      }
+    },
+    "unstar": {
+      "name": "Unstar",
+      "description": "Removes articles from the starred articles.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. Optional when there is only one."
+        },
+        "item_ids": {
+          "name": "Article IDs",
+          "description": "List of article IDs, as returned by get_items."
+        }
+      }
+    },
+    "get_items": {
+      "name": "Get articles",
+      "description": "Returns articles (title, feed, link, date), newest first. Use it in a script with response_variable.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. Optional when there is only one."
+        },
+        "type": {
+          "name": "Articles",
+          "description": "Which articles to return."
+        },
+        "feed": {
+          "name": "Feed",
+          "description": "Feed ID or exact title, for the One feed choice."
+        },
+        "folder": {
+          "name": "Folder",
+          "description": "Folder ID or exact name, for the One folder choice."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum number of articles (20 by default, 200 at most)."
+        },
+        "since": {
+          "name": "Since",
+          "description": "Only articles published after this date and time."
+        },
+        "only_unread": {
+          "name": "Only unread",
+          "description": "For All articles, One feed and One folder: return only unread articles."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Reads Nextcloud News now instead of waiting for the next update.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. All accounts if empty."
+        }
+      }
+    }
+  },
   "exceptions": {
+    "feed_not_found": {
+      "message": "No feed matches \"{feed}\"."
+    },
+    "folder_not_found": {
+      "message": "No folder matches \"{folder}\"."
+    },
+    "feed_required": {
+      "message": "Give a feed to read the articles of one feed."
+    },
+    "folder_required": {
+      "message": "Give a folder to read the articles of one folder."
+    },
+    "mark_read_target_required": {
+      "message": "Give a feed, a folder, article IDs or everything."
+    },
+    "action_failed": {
+      "message": "Nextcloud News refused the action: {error}"
+    },
     "invalid_auth": {
       "message": "Nextcloud refused the app password."
     },

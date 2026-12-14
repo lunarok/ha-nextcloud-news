@@ -93,6 +93,26 @@
           }
         }
       },
+      "latest_article": {
+        "name": "Dernier article",
+        "state_attributes": {
+          "id": {
+            "name": "Identifiant"
+          },
+          "feed": {
+            "name": "Flux"
+          },
+          "url": {
+            "name": "Lien"
+          },
+          "author": {
+            "name": "Auteur"
+          },
+          "published": {
+            "name": "Publié"
+          }
+        }
+      },
       "starred": {
         "name": "Articles favoris",
         "unit_of_measurement": "articles"
@@ -135,7 +155,136 @@
       }
     }
   },
+  "selector": {
+    "item_type": {
+      "options": {
+        "unread": "Articles non lus",
+        "starred": "Articles favoris",
+        "all": "Tous les articles",
+        "feed": "Un flux",
+        "folder": "Un dossier"
+      }
+    }
+  },
+  "services": {
+    "mark_read": {
+      "name": "Marquer comme lu",
+      "description": "Marque des articles comme lus : un flux, un dossier, une liste d'articles ou tout. Indiquez un seul de ces choix.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+        },
+        "feed": {
+          "name": "Flux",
+          "description": "Identifiant ou titre exact du flux."
+        },
+        "folder": {
+          "name": "Dossier",
+          "description": "Identifiant ou nom exact du dossier."
+        },
+        "item_ids": {
+          "name": "Identifiants d'articles",
+          "description": "Liste d'identifiants d'articles, tels que renvoyés par get_items."
+        },
+        "all": {
+          "name": "Tout",
+          "description": "Marquer tous les articles du compte comme lus."
+        }
+      }
+    },
+    "star": {
+      "name": "Mettre en favori",
+      "description": "Met des articles en favoris.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+        },
+        "item_ids": {
+          "name": "Identifiants d'articles",
+          "description": "Liste d'identifiants d'articles, tels que renvoyés par get_items."
+        }
+      }
+    },
+    "unstar": {
+      "name": "Retirer des favoris",
+      "description": "Retire des articles des favoris.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+        },
+        "item_ids": {
+          "name": "Identifiants d'articles",
+          "description": "Liste d'identifiants d'articles, tels que renvoyés par get_items."
+        }
+      }
+    },
+    "get_items": {
+      "name": "Lire des articles",
+      "description": "Renvoie des articles (titre, flux, lien, date), du plus récent au plus ancien. À utiliser dans un script avec response_variable.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+        },
+        "type": {
+          "name": "Articles",
+          "description": "Quels articles renvoyer."
+        },
+        "feed": {
+          "name": "Flux",
+          "description": "Identifiant ou titre exact du flux, pour le choix Un flux."
+        },
+        "folder": {
+          "name": "Dossier",
+          "description": "Identifiant ou nom exact du dossier, pour le choix Un dossier."
+        },
+        "limit": {
+          "name": "Limite",
+          "description": "Nombre maximal d'articles (20 par défaut, 200 au plus)."
+        },
+        "since": {
+          "name": "Depuis",
+          "description": "Seulement les articles publiés après cette date et heure."
+        },
+        "only_unread": {
+          "name": "Seulement les non lus",
+          "description": "Pour Tous les articles, Un flux et Un dossier : ne renvoyer que les articles non lus."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Actualiser",
+      "description": "Lit Nextcloud News tout de suite au lieu d'attendre la prochaine mise à jour.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Tous les comptes si vide."
+        }
+      }
+    }
+  },
   "exceptions": {
+    "feed_not_found": {
+      "message": "Aucun flux ne correspond à « {feed} »."
+    },
+    "folder_not_found": {
+      "message": "Aucun dossier ne correspond à « {folder} »."
+    },
+    "feed_required": {
+      "message": "Indiquez un flux pour lire les articles d'un flux."
+    },
+    "folder_required": {
+      "message": "Indiquez un dossier pour lire les articles d'un dossier."
+    },
+    "mark_read_target_required": {
+      "message": "Indiquez un flux, un dossier, des identifiants d'articles ou tout."
+    },
+    "action_failed": {
+      "message": "Nextcloud News a refusé l'action : {error}"
+    },
     "invalid_auth": {
       "message": "Nextcloud a refusé le mot de passe d'application."
     },

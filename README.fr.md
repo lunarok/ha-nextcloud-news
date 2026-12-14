@@ -8,8 +8,8 @@ erreur, derniers articles, et actions pour marquer les articles comme lus. Elle 
 propre carte Lovelace.
 
 > **État : en développement.** Déjà disponible : articles non lus, flux les plus chargés, favoris, flux
-> en erreur, seuil de non lus et santé de News. Les actions, la carte Lovelace et la documentation
-> arrivent ensuite.
+> en erreur, seuil de non lus, santé de News, dernier article, actions et événements. La carte
+> Lovelace et la documentation arrivent ensuite.
 
 > Ce projet n'est ni affilié à Nextcloud GmbH, ni approuvé par elle.
 

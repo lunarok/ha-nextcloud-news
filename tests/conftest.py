@@ -62,6 +62,7 @@ def news_api(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
     aioclient_mock.get(f"{API_V13}/status", json=load_fixture("status.json"))
     aioclient_mock.get(f"{API_V13}/feeds", json=load_fixture("feeds.json"))
     aioclient_mock.get(f"{API_V13}/folders", json=load_fixture("folders.json"))
+    aioclient_mock.get(f"{API_V13}/items", json=load_fixture("items.json"))
     return aioclient_mock
 
 

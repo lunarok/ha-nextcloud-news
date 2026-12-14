@@ -1,0 +1,92 @@
+mark_read:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news
+    feed:
+      example: "Example News"
+      selector:
+        text:
+    folder:
+      example: "Tech"
+      selector:
+        text:
+    item_ids:
+      example: "[1201, 1202]"
+      selector:
+        object:
+    all:
+      selector:
+        boolean:
+
+star:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news
+    item_ids:
+      required: true
+      example: "[1201]"
+      selector:
+        object:
+
+unstar:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news
+    item_ids:
+      required: true
+      example: "[1201]"
+      selector:
+        object:
+
+get_items:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news
+    type:
+      default: unread
+      selector:
+        select:
+          translation_key: item_type
+          options:
+            - unread
+            - starred
+            - all
+            - feed
+            - folder
+    feed:
+      example: "Example News"
+      selector:
+        text:
+    folder:
+      example: "Tech"
+      selector:
+        text:
+    limit:
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 200
+          mode: box
+    since:
+      selector:
+        datetime:
+    only_unread:
+      default: true
+      selector:
+        boolean:
+
+refresh:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news

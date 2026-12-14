@@ -241,10 +241,15 @@ class NextcloudNewsClient:
 
 
 async def async_fetch_all(
-    client: NextcloudNewsClient,
-) -> tuple[NewsStatus, NewsFeeds, list[dict[str, Any]]]:
-    """Fetch status, feeds and folders concurrently."""
-    status, feeds, folders = await asyncio.gather(
-        client.async_get_status(), client.async_get_feeds(), client.async_get_folders()
+    client: NextcloudNewsClient, latest_items: int
+) -> tuple[NewsStatus, NewsFeeds, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Fetch status, feeds, folders and the latest unread items concurrently."""
+    if client.api_level is None:
+        await client.async_detect_api_level()
+    status, feeds, folders, items = await asyncio.gather(
+        client.async_get_status(),
+        client.async_get_feeds(),
+        client.async_get_folders(),
+        client.async_get_items(ItemType.ALL, get_read=False, batch_size=latest_items),
     )
-    return status, feeds, folders
+    return status, feeds, folders, items
