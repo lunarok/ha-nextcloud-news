@@ -6,7 +6,8 @@
 2. [Configuration](configuration.md): account, options, reauthentication
 3. [Entities](entities.md): sensors, binary sensors, events
 4. [Actions](actions.md): mark as read, star, get articles, refresh, with YAML examples
-5. [Troubleshooting](troubleshooting.md)
-6. [FAQ](faq.md), including how to replace REST sensors
+5. [Lovelace card](card.md)
+6. [Troubleshooting](troubleshooting.md)
+7. [FAQ](faq.md), including how to replace REST sensors
 
 This project is not affiliated with or endorsed by Nextcloud GmbH.

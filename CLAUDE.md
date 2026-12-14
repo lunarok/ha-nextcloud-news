@@ -79,7 +79,18 @@ python .github/scripts/ci_checks.py translations
 python .github/scripts/ci_checks.py version
 ```
 
-## To do when the related feature lands
+## Lovelace card
 
-- Lovelace card (0.2): build and test it in `ci.yml`, build it in `release.yml`
-  before the zip (add `actions/setup-node` at its current major version).
+- Source: `card/` (TypeScript + Lit, bundled by esbuild). The built file
+  `custom_components/nextcloud_news/www/nextcloud-news-card.js` is committed,
+  so HACS users need no Node.js; CI fails if it is not up to date.
+- `frontend.py` serves `www/` under `/nextcloud_news_static/<hash>/` and adds
+  the card to every page: no Lovelace resource to add.
+- Data comes from the websocket commands of `websocket.py`
+  (`nextcloud_news/accounts`, `nextcloud_news/data`), not from big attributes.
+  Without `entry`, the account of the logged-in user, else the only account.
+- Card texts live in `card/src/i18n.ts` (en, fr).
+
+```bash
+cd card && npm ci && npm run typecheck && npm test && npm run build
+```

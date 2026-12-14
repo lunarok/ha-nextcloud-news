@@ -21,7 +21,8 @@ articles, and actions to mark articles as read, star them or read them in a scri
 - Config flow with connection check, reauthentication, reconfiguration, options, diagnostics.
 - English and French.
 
-Coming next: a Lovelace card (folders and feeds tree, latest articles, mark as read).
+- **Lovelace card**, loaded automatically: unread total, folders and feeds tree, latest articles, mark
+  as read and star; shows the account of the logged-in person.
 
 ## Installation (HACS)
 
@@ -35,7 +36,7 @@ You need a Nextcloud **app password** (Personal settings → Security), not your
 
 [Full documentation](docs/en/README.md): [installation](docs/en/installation.md),
 [configuration](docs/en/configuration.md), [entities and events](docs/en/entities.md),
-[actions with examples](docs/en/actions.md), [troubleshooting](docs/en/troubleshooting.md),
+[actions with examples](docs/en/actions.md), [Lovelace card](docs/en/card.md), [troubleshooting](docs/en/troubleshooting.md),
 [FAQ](docs/en/faq.md) (including how to replace REST sensors).
 
 ## Contributing

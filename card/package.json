@@ -1,0 +1,22 @@
+{
+  "name": "nextcloud-news-card",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Lovelace card of the Nextcloud News Home Assistant integration",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --format=esm --target=es2021 --legal-comments=none --outfile=../custom_components/nextcloud_news/www/nextcloud-news-card.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
