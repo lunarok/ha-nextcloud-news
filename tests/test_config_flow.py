@@ -13,6 +13,10 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 
 from custom_components.nextcloud_news.config_flow import normalize_url
 from custom_components.nextcloud_news.const import (
+    CONF_ERROR_THRESHOLD,
+    CONF_FOLDER_SENSORS,
+    CONF_KEYWORD_NOTIFY,
+    CONF_KEYWORDS,
     CONF_SCAN_INTERVAL,
     CONF_THRESHOLD,
     CONF_TOP_FEEDS,
@@ -200,14 +204,27 @@ async def test_options(hass: HomeAssistant, mock_config_entry: MockConfigEntry) 
     result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
     assert result["type"] is FlowResultType.FORM
     result = await hass.config_entries.options.async_configure(
-        result["flow_id"], {CONF_SCAN_INTERVAL: 30.0, CONF_TOP_FEEDS: 3.0, CONF_THRESHOLD: 10.0}
+        result["flow_id"],
+        {
+            CONF_SCAN_INTERVAL: 30.0,
+            CONF_TOP_FEEDS: 3.0,
+            CONF_THRESHOLD: 10.0,
+            CONF_FOLDER_SENSORS: True,
+            CONF_KEYWORDS: "  linux, Météo \n",
+            CONF_KEYWORD_NOTIFY: False,
+            CONF_ERROR_THRESHOLD: 5.0,
+        },
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert mock_config_entry.options == {
         CONF_SCAN_INTERVAL: 30,
         CONF_TOP_FEEDS: 3,
         CONF_THRESHOLD: 10,
+        CONF_ERROR_THRESHOLD: 5,
         CONF_USER_ID: "",
+        CONF_FOLDER_SENSORS: True,
+        CONF_KEYWORDS: "linux, Météo",
+        CONF_KEYWORD_NOTIFY: False,
     }
 
 

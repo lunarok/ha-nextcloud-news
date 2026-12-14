@@ -70,13 +70,21 @@
           "user_id": "Personne Home Assistant",
           "scan_interval": "Fréquence de mise à jour",
           "top_feeds": "Flux les plus chargés dans le résumé",
-          "threshold": "Seuil d'alerte de non lus"
+          "threshold": "Seuil d'alerte de non lus",
+          "folder_sensors": "Capteurs par dossier",
+          "keywords": "Mots-clés",
+          "keyword_notify": "Notifier les mots-clés trouvés",
+          "error_threshold": "Seuil d'erreurs d'un flux"
         },
         "data_description": {
           "user_id": "Facultatif. La carte Lovelace et les actions utilisent le compte de la personne connectée. Une personne ne peut être liée qu'à un seul compte.",
           "scan_interval": "Minutes entre deux mises à jour (15 par défaut).",
           "top_feeds": "Nombre de flux dans l'attribut résumé du capteur des flux les plus chargés (5 par défaut).",
-          "threshold": "Le capteur au-dessus du seuil s'allume quand les articles non lus dépassent ce nombre (50 par défaut)."
+          "threshold": "Le capteur au-dessus du seuil s'allume quand les articles non lus dépassent ce nombre (50 par défaut).",
+          "folder_sensors": "Crée un capteur d'articles non lus par dossier de News.",
+          "keywords": "Mots à surveiller dans le titre des nouveaux articles, séparés par des virgules ou des retours à la ligne. La casse et les accents sont ignorés.",
+          "keyword_notify": "Affiche une notification Home Assistant quand un nouvel article contient un mot-clé. L'événement nextcloud_news_keyword_found est émis dans tous les cas.",
+          "error_threshold": "Une réparation est signalée pour un flux après ce nombre de mises à jour en échec (10 par défaut)."
         }
       }
     },
@@ -131,6 +139,18 @@
       },
       "news_version": {
         "name": "Version de News"
+      },
+      "folder_unread": {
+        "name": "Non lus {folder}",
+        "unit_of_measurement": "articles",
+        "state_attributes": {
+          "folder_id": {
+            "name": "ID du dossier"
+          },
+          "feeds": {
+            "name": "Flux"
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -322,6 +342,15 @@
     },
     "unexpected_error": {
       "message": "Erreur inattendue de Nextcloud News : {error}"
+    },
+    "keyword_notification_title": {
+      "message": "Nextcloud News : {count} article(s) contiennent vos mots-clés"
+    }
+  },
+  "issues": {
+    "feed_error": {
+      "title": "Le flux « {title} » échoue sans cesse",
+      "description": "Nextcloud News n'a pas pu mettre à jour le flux « {title} » du compte {account} {errors} fois de suite.\n\nAdresse du flux : {url}\n\nDernière erreur : {last_error}\n\nVérifiez l'adresse dans News, puis corrigez ou supprimez le flux. Cette réparation disparaît dès que le flux se met à jour."
     }
   }
 }

@@ -16,6 +16,7 @@ from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME, CONF_VER
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -35,10 +36,18 @@ from .api import (
     UnsupportedVersion,
 )
 from .const import (
+    CONF_ERROR_THRESHOLD,
+    CONF_FOLDER_SENSORS,
+    CONF_KEYWORD_NOTIFY,
+    CONF_KEYWORDS,
     CONF_SCAN_INTERVAL,
     CONF_THRESHOLD,
     CONF_TOP_FEEDS,
     CONF_USER_ID,
+    DEFAULT_ERROR_THRESHOLD,
+    DEFAULT_FOLDER_SENSORS,
+    DEFAULT_KEYWORD_NOTIFY,
+    DEFAULT_KEYWORDS,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_THRESHOLD,
     DEFAULT_TOP_FEEDS,
@@ -238,6 +247,9 @@ class NextcloudNewsConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
 
+INT_OPTIONS = {CONF_SCAN_INTERVAL, CONF_TOP_FEEDS, CONF_THRESHOLD, CONF_ERROR_THRESHOLD}
+
+
 class OptionsFlowHandler(OptionsFlowWithReload):
     """Options of a Nextcloud News account."""
 
@@ -249,8 +261,14 @@ class OptionsFlowHandler(OptionsFlowWithReload):
             if user_linked_elsewhere(self.hass, user_id, self.config_entry.entry_id):
                 errors[CONF_USER_ID] = "user_already_linked"
             else:
-                options = {k: int(v) for k, v in user_input.items() if k != CONF_USER_ID}
-                return self.async_create_entry(data={**options, CONF_USER_ID: user_id})
+                options = {
+                    **{k: int(v) for k, v in user_input.items() if k in INT_OPTIONS},
+                    CONF_USER_ID: user_id,
+                    CONF_FOLDER_SENSORS: bool(user_input.get(CONF_FOLDER_SENSORS, False)),
+                    CONF_KEYWORDS: user_input.get(CONF_KEYWORDS, "").strip(),
+                    CONF_KEYWORD_NOTIFY: bool(user_input.get(CONF_KEYWORD_NOTIFY, True)),
+                }
+                return self.async_create_entry(data=options)
 
         schema = vol.Schema(
             {
@@ -269,6 +287,18 @@ class OptionsFlowHandler(OptionsFlowWithReload):
                 ),
                 vol.Required(CONF_THRESHOLD, default=DEFAULT_THRESHOLD): NumberSelector(
                     NumberSelectorConfig(min=0, max=100000, step=1, mode=NumberSelectorMode.BOX)
+                ),
+                vol.Required(
+                    CONF_FOLDER_SENSORS, default=DEFAULT_FOLDER_SENSORS
+                ): BooleanSelector(),
+                vol.Optional(CONF_KEYWORDS, default=DEFAULT_KEYWORDS): TextSelector(
+                    TextSelectorConfig(multiline=True)
+                ),
+                vol.Required(
+                    CONF_KEYWORD_NOTIFY, default=DEFAULT_KEYWORD_NOTIFY
+                ): BooleanSelector(),
+                vol.Required(CONF_ERROR_THRESHOLD, default=DEFAULT_ERROR_THRESHOLD): NumberSelector(
+                    NumberSelectorConfig(min=1, max=1000, step=1, mode=NumberSelectorMode.BOX)
                 ),
             }
         )

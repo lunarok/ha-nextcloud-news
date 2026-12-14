@@ -70,13 +70,21 @@
           "user_id": "Home Assistant person",
           "scan_interval": "Update interval",
           "top_feeds": "Busiest feeds in the summary",
-          "threshold": "Unread alert threshold"
+          "threshold": "Unread alert threshold",
+          "folder_sensors": "Folder sensors",
+          "keywords": "Keywords",
+          "keyword_notify": "Notify keyword matches",
+          "error_threshold": "Feed error threshold"
         },
         "data_description": {
           "user_id": "Optional. The Lovelace card and the actions use the account of the person who is logged in. A person can be linked to one account only.",
           "scan_interval": "Minutes between two updates (15 by default).",
           "top_feeds": "Number of feeds in the summary attribute of the busiest feeds sensor (5 by default).",
-          "threshold": "The above threshold sensor turns on when unread articles exceed this number (50 by default)."
+          "threshold": "The above threshold sensor turns on when unread articles exceed this number (50 by default).",
+          "folder_sensors": "Create one unread articles sensor per News folder.",
+          "keywords": "Words to watch in the titles of new articles, separated by commas or new lines. Case and accents are ignored.",
+          "keyword_notify": "Show a Home Assistant notification when a new article matches a keyword. The nextcloud_news_keyword_found event is fired either way.",
+          "error_threshold": "A repair is raised for a feed after this number of failed updates (10 by default)."
         }
       }
     },
@@ -131,6 +139,18 @@
       },
       "news_version": {
         "name": "News version"
+      },
+      "folder_unread": {
+        "name": "{folder} unread",
+        "unit_of_measurement": "articles",
+        "state_attributes": {
+          "folder_id": {
+            "name": "Folder ID"
+          },
+          "feeds": {
+            "name": "Feeds"
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -322,6 +342,15 @@
     },
     "unexpected_error": {
       "message": "Unexpected error from Nextcloud News: {error}"
+    },
+    "keyword_notification_title": {
+      "message": "Nextcloud News: {count} article(s) match your keywords"
+    }
+  },
+  "issues": {
+    "feed_error": {
+      "title": "Feed \"{title}\" keeps failing",
+      "description": "Nextcloud News failed to update the feed \"{title}\" of the account {account} {errors} times in a row.\n\nFeed address: {url}\n\nLast error: {last_error}\n\nCheck the address in News, then fix or delete the feed. This repair disappears once the feed updates again."
     }
   }
 }

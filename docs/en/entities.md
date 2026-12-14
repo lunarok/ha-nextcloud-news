@@ -18,6 +18,14 @@ Entity IDs below assume the default device name `Nextcloud News (alice)`.
 Feed titles that a site repeats twice ("SiteSite") are shown once. To change a title for good, use
 [rename_feed](actions.md#rename-a-feed).
 
+## Folder sensors
+
+With the *Folder sensors* option, each News folder gets an unread articles sensor, for example
+`sensor.nextcloud_news_alice_tech_unread` for a folder named "Tech": its state is the unread articles
+of the folder's feeds (`measurement`), its attributes are `folder_id` and `feeds` (`title`, `unread`,
+not recorded). Sensors of new folders appear at the next update, those of deleted folders are
+removed. Feeds outside any folder are only counted in *Unread articles*.
+
 ## Binary sensors
 
 | Entity | On when | Attributes |
@@ -32,6 +40,7 @@ Feed titles that a site repeats twice ("SiteSite") are shown once. To change a t
 |---|---|---|
 | `nextcloud_news_new_items` | An update finds unread articles newer than the previous update (among the 20 newest). | `config_entry_id`, `count`, `feeds` (titles), `items` (same fields as [get_items](actions.md#get-articles)). |
 | `nextcloud_news_feed_error` | A feed goes from 0 to 1 or more update errors. | `config_entry_id`, `feed_id`, `title`, `url`, `errors`, `last_error`. |
+| `nextcloud_news_keyword_found` | A new unread article has a [keyword](configuration.md#keywords) in its title (one event per article). | `config_entry_id`, `keyword`, `item` (same fields as [get_items](actions.md#get-articles)). |
 
 No event is fired on the first update after a start.
 

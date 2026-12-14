@@ -40,3 +40,16 @@ CONF_USER_ID: Final = "user_id"
 NO_USER: Final = ""
 
 SERVICE_RENAME_FEED: Final = "rename_feed"
+
+CONF_FOLDER_SENSORS: Final = "folder_sensors"
+CONF_KEYWORDS: Final = "keywords"
+CONF_KEYWORD_NOTIFY: Final = "keyword_notify"
+CONF_ERROR_THRESHOLD: Final = "error_threshold"
+
+DEFAULT_FOLDER_SENSORS: Final = False
+DEFAULT_KEYWORDS: Final = ""
+DEFAULT_KEYWORD_NOTIFY: Final = True
+# A feed that fails this many updates in a row gets a repair issue.
+DEFAULT_ERROR_THRESHOLD: Final = 10
+
+EVENT_KEYWORD_FOUND: Final = f"{DOMAIN}_keyword_found"
