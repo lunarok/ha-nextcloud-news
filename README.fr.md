@@ -7,8 +7,9 @@ Une intégration personnalisée Home Assistant (HACS) pour l'application
 erreur, derniers articles, et actions pour marquer les articles comme lus. Elle est livrée avec sa
 propre carte Lovelace.
 
-> **État : en développement.** Cette version ne contient que le socle du projet : l'intégration peut
-> être ajoutée, mais elle ne crée encore aucune entité.
+> **État : en développement.** Déjà disponible : articles non lus, flux les plus chargés, favoris, flux
+> en erreur, seuil de non lus et santé de News. Les actions, la carte Lovelace et la documentation
+> arrivent ensuite.
 
 > Ce projet n'est ni affilié à Nextcloud GmbH, ni approuvé par elle.
 
