@@ -2,13 +2,18 @@
 
 from typing import Any
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import Context, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_capture_events
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.nextcloud_news.const import DOMAIN, EVENT_FEED_ERROR, EVENT_NEW_ITEMS
+from custom_components.nextcloud_news.const import (
+    CONF_USER_ID,
+    DOMAIN,
+    EVENT_FEED_ERROR,
+    EVENT_NEW_ITEMS,
+)
 
 from .conftest import API, API_V13, load_fixture
 
@@ -29,6 +34,7 @@ def _mock_writes(aioclient_mock: AiohttpClientMocker) -> None:
         "/items/read",
         "/items/star/multiple",
         "/items/unstar/multiple",
+        "/feeds/12/rename",
     ):
         aioclient_mock.post(f"{API_V13}{path}")
 
@@ -182,3 +188,50 @@ async def test_refresh_and_events(
     assert len(new_items) == 1
     assert len(feed_errors) == 1
     assert hass.states.get("sensor.nextcloud_news_alice_latest_article").state == "Brand new"
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_rename_feed(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+    _mock_writes(aioclient_mock)
+    await hass.services.async_call(
+        DOMAIN, "rename_feed", {"feed": "Linux Weekly", "title": " LWN "}, blocking=True
+    )
+    assert _posts(aioclient_mock) == [("/feeds/12/rename", {"feedTitle": "LWN"})]
+
+
+async def test_actions_use_the_account_of_the_caller(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    hass_admin_user,
+) -> None:
+    other_api = "https://cloud2.example.com/index.php/apps/news/api"
+    aioclient_mock.get(other_api, json=load_fixture("api.json"))
+    for route in ("status", "feeds", "folders", "items"):
+        aioclient_mock.get(f"{other_api}/v1-3/{route}", json=load_fixture(f"{route}.json"))
+    other = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="https://cloud2.example.com|bob",
+        data={**init_integration.data, "url": "https://cloud2.example.com", "username": "bob"},
+    )
+    other.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(other.entry_id)
+    await hass.async_block_till_done()
+    _mock_writes(aioclient_mock)
+
+    # Two accounts and no link: the account must be given.
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(DOMAIN, "mark_read", {"all": True}, blocking=True)
+
+    hass.config_entries.async_update_entry(
+        init_integration, options={CONF_USER_ID: hass_admin_user.id}
+    )
+    await hass.services.async_call(
+        DOMAIN,
+        "mark_read",
+        {"all": True},
+        blocking=True,
+        context=Context(user_id=hass_admin_user.id),
+    )
+    posts = [str(url) for method, url, _, _ in aioclient_mock.mock_calls if method == "POST"]
+    assert posts == [f"{API_V13}/items/read"]

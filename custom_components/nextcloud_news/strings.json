@@ -8,13 +8,15 @@
           "url": "Nextcloud URL",
           "username": "Username",
           "password": "App password",
-          "verify_ssl": "Verify the SSL certificate"
+          "verify_ssl": "Verify the SSL certificate",
+          "user_id": "Home Assistant person"
         },
         "data_description": {
           "url": "Address of your Nextcloud server, for example {example_url}. A path such as /nextcloud is kept; index.php is removed.",
           "username": "Your Nextcloud username (login name).",
           "password": "An app password created in Nextcloud for Home Assistant (Personal settings → Security → Devices & sessions).",
-          "verify_ssl": "Turn off only for a server with a self-signed certificate."
+          "verify_ssl": "Turn off only for a server with a self-signed certificate.",
+          "user_id": "Optional. The Lovelace card and the actions use the account of the person who is logged in. A person can be linked to one account only."
         }
       },
       "reconfigure": {
@@ -50,7 +52,8 @@
       "invalid_auth": "Nextcloud refused the username or the app password.",
       "news_not_found": "The News app was not found: check that it is installed and enabled for this user.",
       "unsupported_version": "This version of the News app is too old: update it to {min_version} or later.",
-      "unknown": "Unexpected error, see the Home Assistant logs."
+      "unknown": "Unexpected error, see the Home Assistant logs.",
+      "user_already_linked": "This person is already linked to another Nextcloud News account."
     },
     "abort": {
       "already_configured": "This Nextcloud account is already configured.",
@@ -64,14 +67,19 @@
       "init": {
         "title": "Nextcloud News options",
         "data": {
+          "user_id": "Home Assistant person",
           "scan_interval": "Update interval",
           "top_feeds": "Busiest feeds in the summary",
           "threshold": "Unread alert threshold"
         },
         "data_description": {
+          "user_id": "Optional. The Lovelace card and the actions use the account of the person who is logged in. A person can be linked to one account only.",
           "scan_interval": "Minutes between two updates (15 by default).",
           "top_feeds": "Number of feeds in the summary attribute of the busiest feeds sensor (5 by default).",
           "threshold": "The above threshold sensor turns on when unread articles exceed this number (50 by default)."
+        },
+        "error": {
+          "user_already_linked": "This person is already linked to another Nextcloud News account."
         }
       }
     }
@@ -173,7 +181,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Account",
-          "description": "Nextcloud News account. Optional when there is only one."
+          "description": "Nextcloud News account. By default, the account of the person who runs the action, or the only account."
         },
         "feed": {
           "name": "Feed",
@@ -199,7 +207,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Account",
-          "description": "Nextcloud News account. Optional when there is only one."
+          "description": "Nextcloud News account. By default, the account of the person who runs the action, or the only account."
         },
         "item_ids": {
           "name": "Article IDs",
@@ -213,7 +221,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Account",
-          "description": "Nextcloud News account. Optional when there is only one."
+          "description": "Nextcloud News account. By default, the account of the person who runs the action, or the only account."
         },
         "item_ids": {
           "name": "Article IDs",
@@ -227,7 +235,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Account",
-          "description": "Nextcloud News account. Optional when there is only one."
+          "description": "Nextcloud News account. By default, the account of the person who runs the action, or the only account."
         },
         "type": {
           "name": "Articles",
@@ -252,6 +260,24 @@
         "only_unread": {
           "name": "Only unread",
           "description": "For All articles, One feed and One folder: return only unread articles."
+        }
+      }
+    },
+    "rename_feed": {
+      "name": "Rename a feed",
+      "description": "Renames a feed in Nextcloud News itself (every app that reads News sees the new title).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nextcloud News account. By default, the account of the person who runs the action, or the only account."
+        },
+        "feed": {
+          "name": "Feed",
+          "description": "Feed ID or current title."
+        },
+        "title": {
+          "name": "New title",
+          "description": "New title of the feed."
         }
       }
     },

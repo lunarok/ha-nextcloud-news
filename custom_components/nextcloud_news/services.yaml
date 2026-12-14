@@ -90,3 +90,20 @@ refresh:
       selector:
         config_entry:
           integration: nextcloud_news
+
+rename_feed:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_news
+    feed:
+      required: true
+      example: "Articles"
+      selector:
+        text:
+    title:
+      required: true
+      example: "Clubic"
+      selector:
+        text:

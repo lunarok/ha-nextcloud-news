@@ -16,7 +16,7 @@ articles, and actions to mark articles as read, star them or read them in a scri
   `Title (n) · Title (n)` summary), latest article, starred articles.
 - **Binary sensors**: above an unread threshold, feeds in error (with the last error), News health.
 - **Actions**: `mark_read` (feed, folder, articles or everything), `star` / `unstar`, `get_items`
-  (response with titles, feeds, links, dates), `refresh`.
+  (response with titles, feeds, links, dates), `rename_feed`, `refresh`.
 - **Events**: `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
 - Config flow with connection check, reauthentication, reconfiguration, options, diagnostics.
 - English and French.

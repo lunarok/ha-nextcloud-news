@@ -8,13 +8,15 @@
           "url": "URL de Nextcloud",
           "username": "Nom d'utilisateur",
           "password": "Mot de passe d'application",
-          "verify_ssl": "Vérifier le certificat SSL"
+          "verify_ssl": "Vérifier le certificat SSL",
+          "user_id": "Personne Home Assistant"
         },
         "data_description": {
           "url": "Adresse de votre serveur Nextcloud, par exemple {example_url}. Un chemin comme /nextcloud est conservé ; index.php est retiré.",
           "username": "Votre nom d'utilisateur Nextcloud (identifiant de connexion).",
           "password": "Un mot de passe d'application créé dans Nextcloud pour Home Assistant (Paramètres personnels → Sécurité → Appareils et sessions).",
-          "verify_ssl": "À désactiver seulement pour un serveur avec un certificat auto-signé."
+          "verify_ssl": "À désactiver seulement pour un serveur avec un certificat auto-signé.",
+          "user_id": "Facultatif. La carte Lovelace et les actions utilisent le compte de la personne connectée. Une personne ne peut être liée qu'à un seul compte."
         }
       },
       "reconfigure": {
@@ -50,7 +52,8 @@
       "invalid_auth": "Nextcloud a refusé le nom d'utilisateur ou le mot de passe d'application.",
       "news_not_found": "L'application News est introuvable : vérifiez qu'elle est installée et activée pour cet utilisateur.",
       "unsupported_version": "Cette version de l'application News est trop ancienne : mettez-la à jour en {min_version} ou plus récente.",
-      "unknown": "Erreur inattendue, voir le journal de Home Assistant."
+      "unknown": "Erreur inattendue, voir le journal de Home Assistant.",
+      "user_already_linked": "Cette personne est déjà liée à un autre compte Nextcloud News."
     },
     "abort": {
       "already_configured": "Ce compte Nextcloud est déjà configuré.",
@@ -64,14 +67,19 @@
       "init": {
         "title": "Options de Nextcloud News",
         "data": {
+          "user_id": "Personne Home Assistant",
           "scan_interval": "Fréquence de mise à jour",
           "top_feeds": "Flux les plus chargés dans le résumé",
           "threshold": "Seuil d'alerte de non lus"
         },
         "data_description": {
+          "user_id": "Facultatif. La carte Lovelace et les actions utilisent le compte de la personne connectée. Une personne ne peut être liée qu'à un seul compte.",
           "scan_interval": "Minutes entre deux mises à jour (15 par défaut).",
           "top_feeds": "Nombre de flux dans l'attribut résumé du capteur des flux les plus chargés (5 par défaut).",
           "threshold": "Le capteur au-dessus du seuil s'allume quand les articles non lus dépassent ce nombre (50 par défaut)."
+        },
+        "error": {
+          "user_already_linked": "Cette personne est déjà liée à un autre compte Nextcloud News."
         }
       }
     }
@@ -173,7 +181,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Compte",
-          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+          "description": "Compte Nextcloud News. Par défaut, le compte de la personne qui lance l'action, ou le seul compte."
         },
         "feed": {
           "name": "Flux",
@@ -199,7 +207,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Compte",
-          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+          "description": "Compte Nextcloud News. Par défaut, le compte de la personne qui lance l'action, ou le seul compte."
         },
         "item_ids": {
           "name": "Identifiants d'articles",
@@ -213,7 +221,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Compte",
-          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+          "description": "Compte Nextcloud News. Par défaut, le compte de la personne qui lance l'action, ou le seul compte."
         },
         "item_ids": {
           "name": "Identifiants d'articles",
@@ -227,7 +235,7 @@
       "fields": {
         "config_entry_id": {
           "name": "Compte",
-          "description": "Compte Nextcloud News. Facultatif s'il n'y en a qu'un."
+          "description": "Compte Nextcloud News. Par défaut, le compte de la personne qui lance l'action, ou le seul compte."
         },
         "type": {
           "name": "Articles",
@@ -252,6 +260,24 @@
         "only_unread": {
           "name": "Seulement les non lus",
           "description": "Pour Tous les articles, Un flux et Un dossier : ne renvoyer que les articles non lus."
+        }
+      }
+    },
+    "rename_feed": {
+      "name": "Renommer un flux",
+      "description": "Renomme un flux dans Nextcloud News même (toutes les applications qui lisent News voient le nouveau titre).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Compte Nextcloud News. Par défaut, le compte de la personne qui lance l'action, ou le seul compte."
+        },
+        "feed": {
+          "name": "Flux",
+          "description": "Identifiant ou titre actuel du flux."
+        },
+        "title": {
+          "name": "Nouveau titre",
+          "description": "Nouveau titre du flux."
         }
       }
     },

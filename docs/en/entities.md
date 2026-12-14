@@ -15,6 +15,9 @@ Entity IDs below assume the default device name `Nextcloud News (alice)`.
 | Feeds (diagnostic) | Number of feeds. | |
 | News version (diagnostic, disabled by default) | Version of the News app. | |
 
+Feed titles that a site repeats twice ("SiteSite") are shown once. To change a title for good, use
+[rename_feed](actions.md#rename-a-feed).
+
 ## Binary sensors
 
 | Entity | On when | Attributes |

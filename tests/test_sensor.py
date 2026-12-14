@@ -12,6 +12,7 @@ from custom_components.nextcloud_news.const import (
     CONF_THRESHOLD,
     CONF_TOP_FEEDS,
 )
+from custom_components.nextcloud_news.coordinator import clean_title
 
 from .conftest import API, API_V13, load_fixture
 
@@ -47,6 +48,21 @@ async def test_sensors(hass: HomeAssistant) -> None:
     assert latest.attributes["published"] == "2025-12-14T08:13:20+00:00"
     assert latest.attributes["id"] == 1200
     assert hass.states.get("sensor.nextcloud_news_alice_feeds").state == "5"
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Journal du GeekJournal du Geek", "Journal du Geek"),
+        ("Korben Korben", "Korben"),
+        ("  Example   News ", "Example News"),
+        ("AA", "A"),
+        ("Bob", "Bob"),
+        ("abcab", "abcab"),
+    ],
+)
+def test_clean_title(title: str, expected: str) -> None:
+    assert clean_title(title) == expected
 
 
 @pytest.mark.usefixtures("init_integration")

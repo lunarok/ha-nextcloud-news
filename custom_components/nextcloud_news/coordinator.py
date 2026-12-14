@@ -35,6 +35,21 @@ _LOGGER = logging.getLogger(__name__)
 type NextcloudNewsConfigEntry = ConfigEntry[NextcloudNewsCoordinator]
 
 
+def clean_title(title: str) -> str:
+    """Return a feed title without the repetition some feeds produce.
+
+    Some sites put their name twice in their feed ("SiteSite" or "Site Site"):
+    show it once.
+    """
+    text = " ".join(title.split())
+    size = len(text)
+    for middle in (size // 2, (size - 1) // 2):
+        first, second = text[:middle].strip(), text[middle:].strip()
+        if first and first == second:
+            return first
+    return text
+
+
 @dataclass(slots=True, frozen=True)
 class Feed:
     """A feed, with the name of its folder."""
@@ -58,7 +73,7 @@ class Feed:
         folder_id = data.get("folderId") or None
         return cls(
             id=int(data["id"]),
-            title=str(data.get("title") or data.get("url") or data["id"]),
+            title=clean_title(str(data.get("title") or data.get("url") or data["id"])),
             url=data.get("url"),
             link=data.get("link"),
             favicon=data.get("faviconLink"),

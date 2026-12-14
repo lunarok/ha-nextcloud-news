@@ -15,6 +15,9 @@ Les identifiants ci-dessous supposent le nom d'appareil par défaut `Nextcloud N
 | Flux (diagnostic) | Nombre de flux. | |
 | Version de News (diagnostic, désactivé par défaut) | Version de l'application News. | |
 
+Les titres de flux qu'un site répète deux fois (« SiteSite ») sont affichés une seule fois. Pour changer
+un titre pour de bon, utilisez [rename_feed](actions.md#renommer-un-flux).
+
 ## Capteurs binaires
 
 | Entité | Allumé quand | Attributs |

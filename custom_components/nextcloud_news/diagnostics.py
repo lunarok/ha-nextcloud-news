@@ -9,6 +9,7 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 
+from .const import CONF_USER_ID
 from .coordinator import NextcloudNewsConfigEntry
 
 TO_REDACT_ENTRY = {CONF_PASSWORD, CONF_URL, CONF_USERNAME}
@@ -24,7 +25,7 @@ async def async_get_config_entry_diagnostics(
     return {
         "entry": {
             "data": async_redact_data(dict(entry.data), TO_REDACT_ENTRY),
-            "options": dict(entry.options),
+            "options": async_redact_data(dict(entry.options), {CONF_USER_ID}),
         },
         "api_level": coordinator.client.api_level,
         "last_update_success": coordinator.last_update_success,

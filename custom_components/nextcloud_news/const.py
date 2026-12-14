@@ -33,3 +33,10 @@ SERVICE_GET_ITEMS: Final = "get_items"
 SERVICE_STAR: Final = "star"
 SERVICE_UNSTAR: Final = "unstar"
 SERVICE_REFRESH: Final = "refresh"
+
+# Home Assistant user linked to the account (option). The card and the actions
+# use the account of the user who calls them.
+CONF_USER_ID: Final = "user_id"
+NO_USER: Final = ""
+
+SERVICE_RENAME_FEED: Final = "rename_feed"
