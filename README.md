@@ -1,16 +1,27 @@
+<img src="custom_components/nextcloud_news/brand/logo@2x.png" alt="Nextcloud News for Home Assistant" height="96">
+
 # Nextcloud News for Home Assistant
 
 🇫🇷 [Version française](README.fr.md)
 
 A Home Assistant custom integration (HACS) for the [Nextcloud News](https://apps.nextcloud.com/apps/news)
-app: unread articles, feeds and folders, feeds in error, latest articles, and actions to mark articles
-as read. It comes with its own Lovelace card.
-
-> **Status: in development.** Available now: unread articles, busiest feeds, starred articles, feeds in
-> error, unread threshold, News health, latest article, actions and events. The Lovelace card and the
-> documentation come next.
+app (RSS reader): unread articles, busiest feeds, feeds in error, latest article, events for new
+articles, and actions to mark articles as read, star them or read them in a script.
 
 > This project is not affiliated with or endorsed by Nextcloud GmbH.
+
+## Features
+
+- **Sensors**: unread articles (long-term statistics), busiest feeds (full list and a
+  `Title (n) · Title (n)` summary), latest article, starred articles.
+- **Binary sensors**: above an unread threshold, feeds in error (with the last error), News health.
+- **Actions**: `mark_read` (feed, folder, articles or everything), `star` / `unstar`, `get_items`
+  (response with titles, feeds, links, dates), `refresh`.
+- **Events**: `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
+- Config flow with connection check, reauthentication, reconfiguration, options, diagnostics.
+- English and French.
+
+Coming next: a Lovelace card (folders and feeds tree, latest articles, mark as read).
 
 ## Installation (HACS)
 
@@ -19,6 +30,13 @@ as read. It comes with its own Lovelace card.
 3. Go to **Settings → Devices & services → Add integration → Nextcloud News**.
 
 You need a Nextcloud **app password** (Personal settings → Security), not your account password.
+
+## Documentation
+
+[Full documentation](docs/en/README.md): [installation](docs/en/installation.md),
+[configuration](docs/en/configuration.md), [entities and events](docs/en/entities.md),
+[actions with examples](docs/en/actions.md), [troubleshooting](docs/en/troubleshooting.md),
+[FAQ](docs/en/faq.md) (including how to replace REST sensors).
 
 ## Contributing
 

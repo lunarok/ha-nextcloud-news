@@ -1,17 +1,30 @@
+<img src="custom_components/nextcloud_news/brand/logo@2x.png" alt="Nextcloud News pour Home Assistant" height="96">
+
 # Nextcloud News pour Home Assistant
 
 🇬🇧 [English version](README.md)
 
 Une intégration personnalisée Home Assistant (HACS) pour l'application
-[Nextcloud News](https://apps.nextcloud.com/apps/news) : articles non lus, flux et dossiers, flux en
-erreur, derniers articles, et actions pour marquer les articles comme lus. Elle est livrée avec sa
-propre carte Lovelace.
-
-> **État : en développement.** Déjà disponible : articles non lus, flux les plus chargés, favoris, flux
-> en erreur, seuil de non lus, santé de News, dernier article, actions et événements. La carte
-> Lovelace et la documentation arrivent ensuite.
+[Nextcloud News](https://apps.nextcloud.com/apps/news) (lecteur de flux RSS) : articles non lus, flux
+les plus chargés, flux en erreur, dernier article, événements pour les nouveaux articles, et actions
+pour marquer les articles comme lus, les mettre en favoris ou les lire dans un script.
 
 > Ce projet n'est ni affilié à Nextcloud GmbH, ni approuvé par elle.
+
+## Fonctions
+
+- **Capteurs** : articles non lus (statistiques long terme), flux les plus chargés (liste complète et
+  résumé `Titre (n) · Titre (n)`), dernier article, articles favoris.
+- **Capteurs binaires** : au-dessus d'un seuil de non lus, flux en erreur (avec la dernière erreur),
+  santé de News.
+- **Actions** : `mark_read` (flux, dossier, articles ou tout), `star` / `unstar`, `get_items`
+  (réponse avec titres, flux, liens, dates), `refresh`.
+- **Événements** : `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
+- Configuration par l'interface avec vérification de la connexion, réauthentification,
+  reconfiguration, options, diagnostics.
+- Anglais et français.
+
+À venir : une carte Lovelace (arbre des dossiers et flux, derniers articles, marquer comme lu).
 
 ## Installation (HACS)
 
@@ -21,6 +34,13 @@ propre carte Lovelace.
 
 Il faut un **mot de passe d'application** Nextcloud (Paramètres personnels → Sécurité), pas le mot de
 passe de votre compte.
+
+## Documentation
+
+[Documentation complète](docs/fr/README.md) : [installation](docs/fr/installation.md),
+[configuration](docs/fr/configuration.md), [entités et événements](docs/fr/entities.md),
+[actions avec exemples](docs/fr/actions.md), [dépannage](docs/fr/troubleshooting.md),
+[FAQ](docs/fr/faq.md) (dont le remplacement des capteurs REST).
 
 ## Contribuer
 

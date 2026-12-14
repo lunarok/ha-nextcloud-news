@@ -63,6 +63,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # The icon and logo come with 0.1 (brand/ folder of the integration).
-          # Remove this line once they are in place.
-          ignore: brands
