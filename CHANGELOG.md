@@ -3,6 +3,20 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.2.0 (2026-12-14)
+
+### English
+
+#### New features
+- Nextcloud News Lovelace card, loaded automatically: unread total, folders and feeds tree, latest articles, mark as read (article, feed, folder or everything, with confirmation) and star, visual editor, English and French.
+- Without an account in its options, the card shows the account of the person who is logged in.
+
+### Français
+
+#### Nouveautés
+- Carte Lovelace Nextcloud News, chargée automatiquement : total des non lus, arbre des dossiers et flux, derniers articles, marquer comme lu (article, flux, dossier ou tout, avec confirmation) et favoris, éditeur visuel, anglais et français.
+- Sans compte dans ses options, la carte affiche le compte de la personne connectée.
+
 ## 0.1.1 (2026-12-14)
 
 ### English
