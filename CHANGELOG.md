@@ -3,6 +3,26 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.1.1 (2026-12-14)
+
+### English
+
+#### New features
+- Link a Nextcloud News account to a Home Assistant person: actions run by this person use their account by default.
+- New action to rename a feed in Nextcloud News.
+
+#### Fixes
+- Feed titles repeated twice by some sites are shown once.
+
+### Français
+
+#### Nouveautés
+- Liaison d'un compte Nextcloud News à une personne Home Assistant : les actions lancées par cette personne utilisent son compte par défaut.
+- Nouvelle action pour renommer un flux dans Nextcloud News.
+
+#### Corrections
+- Les titres de flux répétés deux fois par certains sites sont affichés une seule fois.
+
 ## 0.1.0 (2026-12-14)
 
 ### English
