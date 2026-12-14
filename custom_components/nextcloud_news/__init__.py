@@ -17,7 +17,9 @@ from homeassistant.helpers.typing import ConfigType
 from .api import NextcloudNewsClient
 from .const import DOMAIN
 from .coordinator import NextcloudNewsConfigEntry, NextcloudNewsCoordinator
+from .frontend import async_register_frontend
 from .services import async_setup_services
+from .websocket import async_setup_websocket
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -25,8 +27,10 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the actions of the integration."""
+    """Register the actions, the websocket commands and the card."""
     async_setup_services(hass)
+    async_setup_websocket(hass)
+    await async_register_frontend(hass)
     return True
 
 

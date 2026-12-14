@@ -24,7 +24,8 @@ pour marquer les articles comme lus, les mettre en favoris ou les lire dans un s
   reconfiguration, options, diagnostics.
 - Anglais et français.
 
-À venir : une carte Lovelace (arbre des dossiers et flux, derniers articles, marquer comme lu).
+- **Carte Lovelace**, chargée automatiquement : total des non lus, arbre des dossiers et flux, derniers
+  articles, marquer comme lu et favoris ; affiche le compte de la personne connectée.
 
 ## Installation (HACS)
 
@@ -39,7 +40,7 @@ passe de votre compte.
 
 [Documentation complète](docs/fr/README.md) : [installation](docs/fr/installation.md),
 [configuration](docs/fr/configuration.md), [entités et événements](docs/fr/entities.md),
-[actions avec exemples](docs/fr/actions.md), [dépannage](docs/fr/troubleshooting.md),
+[actions avec exemples](docs/fr/actions.md), [carte Lovelace](docs/fr/card.md), [dépannage](docs/fr/troubleshooting.md),
 [FAQ](docs/fr/faq.md) (dont le remplacement des capteurs REST).
 
 ## Contribuer

@@ -43,7 +43,7 @@ L'intégration se recharge quand les options changent.
 Chaque compte peut être lié à un utilisateur Home Assistant, affiché avec le nom de sa personne. Alors :
 
 - les actions lancées par cette personne sans `config_entry_id` agissent sur son compte (un « tout marquer comme lu » depuis son téléphone ne touche jamais le compte de quelqu'un d'autre) ;
-- la carte Lovelace (prévue pour la 0.2) affiche le compte de la personne connectée.
+- la [carte Lovelace](card.md) affiche le compte de la personne connectée.
 
 Une personne ne peut être liée qu'à un seul compte. Le lien se change dans les options.
 

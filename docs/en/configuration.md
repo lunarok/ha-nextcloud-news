@@ -43,7 +43,7 @@ The integration reloads when the options change.
 Each account can be linked to a Home Assistant user, shown with the name of its person. Then:
 
 - actions run by this person without `config_entry_id` act on their account (a "mark all as read" from their phone never touches someone else's account);
-- the Lovelace card (coming in 0.2) shows the account of the person who is logged in.
+- the [Lovelace card](card.md) shows the account of the person who is logged in.
 
 A person can be linked to one account only. Change the link in the options.
 
