@@ -40,6 +40,7 @@ CLAUDE_URL_RE = re.compile(r"claude\.ai[^\s)\]>\"'`]*", re.IGNORECASE)
 # is not a conversation. Anything with a longer path can be one and is refused.
 ALLOWED_CLAUDE_URLS = {"claude.ai", "claude.ai/", "claude.ai/code", "claude.ai/code/"}
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+HRULE_RE = re.compile(r"^\s{0,3}([-*_])(\s*\1){2,}\s*$")
 
 
 class CheckError(Exception):
@@ -143,6 +144,11 @@ def split_sections(body: str) -> dict[str, str]:
     current: str | None = None
     lines: list[str] = []
     for line in body.split("\n"):
+        if current is not None and HRULE_RE.match(line):
+            # A horizontal rule ends the notes (a footer may follow it).
+            sections[current] = "\n".join(lines).strip()
+            current, lines = None, []
+            continue
         heading = re.match(r"^##\s+(.+?)\s*#*\s*$", line)
         if heading and not line.startswith("###"):
             if current is not None:
