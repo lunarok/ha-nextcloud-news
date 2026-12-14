@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Nextcloud News",
+        "description": "Use a Nextcloud app password (Personal settings → Security), not your account password.",
+        "data": {
+          "url": "Nextcloud URL",
+          "username": "Username",
+          "password": "App password"
+        },
+        "data_description": {
+          "url": "Address of your Nextcloud server, for example https://cloud.example.com.",
+          "username": "Your Nextcloud username.",
+          "password": "An app password created in Nextcloud for Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Invalid URL: it must start with http:// or https://."
+    },
+    "abort": {
+      "already_configured": "This Nextcloud account is already configured."
+    }
+  }
+}

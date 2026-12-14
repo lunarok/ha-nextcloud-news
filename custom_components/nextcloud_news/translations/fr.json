@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion à Nextcloud News",
+        "description": "Utilisez un mot de passe d'application Nextcloud (Paramètres personnels → Sécurité), pas le mot de passe de votre compte.",
+        "data": {
+          "url": "URL de Nextcloud",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe d'application"
+        },
+        "data_description": {
+          "url": "Adresse de votre serveur Nextcloud, par exemple https://cloud.example.com.",
+          "username": "Votre nom d'utilisateur Nextcloud.",
+          "password": "Un mot de passe d'application créé dans Nextcloud pour Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "URL invalide : elle doit commencer par http:// ou https://."
+    },
+    "abort": {
+      "already_configured": "Ce compte Nextcloud est déjà configuré."
+    }
+  }
+}
