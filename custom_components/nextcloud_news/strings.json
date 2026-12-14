@@ -77,11 +77,11 @@
           "scan_interval": "Minutes between two updates (15 by default).",
           "top_feeds": "Number of feeds in the summary attribute of the busiest feeds sensor (5 by default).",
           "threshold": "The above threshold sensor turns on when unread articles exceed this number (50 by default)."
-        },
-        "error": {
-          "user_already_linked": "This person is already linked to another Nextcloud News account."
         }
       }
+    },
+    "error": {
+      "user_already_linked": "This person is already linked to another Nextcloud News account."
     }
   },
   "entity": {

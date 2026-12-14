@@ -77,11 +77,11 @@
           "scan_interval": "Minutes entre deux mises à jour (15 par défaut).",
           "top_feeds": "Nombre de flux dans l'attribut résumé du capteur des flux les plus chargés (5 par défaut).",
           "threshold": "Le capteur au-dessus du seuil s'allume quand les articles non lus dépassent ce nombre (50 par défaut)."
-        },
-        "error": {
-          "user_already_linked": "Cette personne est déjà liée à un autre compte Nextcloud News."
         }
       }
+    },
+    "error": {
+      "user_already_linked": "Cette personne est déjà liée à un autre compte Nextcloud News."
     }
   },
   "entity": {
