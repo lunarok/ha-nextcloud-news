@@ -29,4 +29,28 @@ Non. Nextcloud met à jour les flux avec ses tâches de fond. L'intégration lit
 
 ## Plusieurs utilisateurs Nextcloud ?
 
-Ajoutez un compte par utilisateur. Chacun a son appareil et ses entités.
+Ajoutez un compte par utilisateur. Chacun a son appareil et ses entités. Liez chaque compte à sa
+[personne](configuration.md#lier-un-compte-à-une-personne) : la carte et les actions utilisent alors
+le compte de la personne connectée.
+
+## Comment recevoir une notification sur le téléphone pour un sujet ?
+
+Ajoutez le sujet aux [mots-clés](configuration.md#mots-clés), puis envoyez la notification depuis une
+automatisation sur l'événement `nextcloud_news_keyword_found` :
+
+```yaml
+automation:
+  - alias: "Mot-clé dans Nextcloud News"
+    triggers:
+      - trigger: event
+        event_type: nextcloud_news_keyword_found
+    actions:
+      - action: notify.notify
+        data:
+          title: "{{ trigger.event.data.keyword }}"
+          message: "{{ trigger.event.data.item.title }}"
+          data:
+            url: "{{ trigger.event.data.item.url }}"
+```
+
+Désactivez *Notifier les mots-clés trouvés* si vous voulez seulement la notification sur le téléphone.

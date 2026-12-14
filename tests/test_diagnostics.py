@@ -23,3 +23,14 @@ async def test_diagnostics_redact_secrets(
     assert diag["news"]["version"] == "29.0.0"
     assert diag["news"]["unread"] == 12
     assert diag["news"]["feeds"][3]["errors"] == 12
+
+
+async def test_diagnostics_redact_keywords(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    hass.config_entries.async_update_entry(
+        init_integration, options={**init_integration.options, "keywords": "private topic"}
+    )
+    diag = await async_get_config_entry_diagnostics(hass, init_integration)
+    assert "private topic" not in str(diag)
+    assert diag["entry"]["options"]["keywords"] == "**REDACTED**"

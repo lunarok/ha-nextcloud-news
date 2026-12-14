@@ -75,4 +75,4 @@ Une personne ne peut être liée qu'à un seul compte. Le lien se change dans le
 ## Réauthentification et reconfiguration
 
 - Si Nextcloud refuse le mot de passe d'application (révoqué, expiré), Home Assistant affiche une notification **Réauthentifier** : saisissez un nouveau mot de passe d'application.
-- **⋮ → Reconfigurer** change le mot de passe d'application ou la vérification du certificat. Le serveur et le nom d'utilisateur identifient le compte et ne peuvent pas changer : ajoutez plutôt un nouveau compte.
+- **⋮ → Reconfigurer** change le mot de passe d'application ou la vérification du certificat. L'adresse du serveur et le nom d'utilisateur identifient le compte : seule la forme de l'adresse peut changer (barre finale, `index.php`). Pour un autre serveur ou un autre nom d'utilisateur, ajoutez un nouveau compte.
