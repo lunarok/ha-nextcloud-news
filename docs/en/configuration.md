@@ -72,4 +72,4 @@ A person can be linked to one account only. Change the link in the options.
 ## Reauthentication and reconfiguration
 
 - If Nextcloud refuses the app password (revoked, expired), Home Assistant shows a **Reauthenticate** notification: enter a new app password.
-- **⋮ → Reconfigure** changes the app password or the certificate check. The server and the username identify the account and cannot change: add a new account instead.
+- **⋮ → Reconfigure** changes the app password or the certificate check. The server address and the username identify the account: only the form of the address can change (trailing slash, `index.php`). For another server or another username, add a new account.

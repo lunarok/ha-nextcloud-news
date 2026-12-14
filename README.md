@@ -6,7 +6,8 @@
 
 A Home Assistant custom integration (HACS) for the [Nextcloud News](https://apps.nextcloud.com/apps/news)
 app (RSS reader): unread articles, busiest feeds, feeds in error, latest article, events for new
-articles, and actions to mark articles as read, star them or read them in a script.
+articles and watched keywords, repairs for failing feeds, actions to mark articles as read, star them
+or read them in a script, and a Lovelace card.
 
 > This project is not affiliated with or endorsed by Nextcloud GmbH.
 
@@ -19,13 +20,14 @@ articles, and actions to mark articles as read, star them or read them in a scri
   (response with titles, feeds, links, dates), `rename_feed`, `refresh`.
 - **Events**: `nextcloud_news_new_items`, `nextcloud_news_feed_error`,
   `nextcloud_news_keyword_found`.
-- **Keywords** watched in new article titles, with an optional notification.
+- **Keywords** watched in the titles of new articles, with an optional notification.
 - **Repairs** for feeds that keep failing.
+- **Lovelace card**, loaded automatically: unread total, folders and feeds tree, latest articles, mark
+  as read and star.
+- **One account per person**: link each account to a Home Assistant person; the card and the actions
+  then use the account of the person who is logged in.
 - Config flow with connection check, reauthentication, reconfiguration, options, diagnostics.
 - English and French.
-
-- **Lovelace card**, loaded automatically: unread total, folders and feeds tree, latest articles, mark
-  as read and star; shows the account of the logged-in person.
 
 ## Installation (HACS)
 

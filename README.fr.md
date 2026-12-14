@@ -6,8 +6,9 @@
 
 Une intégration personnalisée Home Assistant (HACS) pour l'application
 [Nextcloud News](https://apps.nextcloud.com/apps/news) (lecteur de flux RSS) : articles non lus, flux
-les plus chargés, flux en erreur, dernier article, événements pour les nouveaux articles, et actions
-pour marquer les articles comme lus, les mettre en favoris ou les lire dans un script.
+les plus chargés, flux en erreur, dernier article, événements pour les nouveaux articles et les
+mots-clés surveillés, réparations pour les flux en échec, actions pour marquer les articles comme lus,
+les mettre en favoris ou les lire dans un script, et une carte Lovelace.
 
 > Ce projet n'est ni affilié à Nextcloud GmbH, ni approuvé par elle.
 
@@ -23,12 +24,13 @@ pour marquer les articles comme lus, les mettre en favoris ou les lire dans un s
   `nextcloud_news_keyword_found`.
 - **Mots-clés** surveillés dans le titre des nouveaux articles, avec notification au choix.
 - **Réparations** pour les flux qui échouent sans cesse.
+- **Carte Lovelace**, chargée automatiquement : total des non lus, arbre des dossiers et flux, derniers
+  articles, marquer comme lu et favoris.
+- **Un compte par personne** : liez chaque compte à une personne Home Assistant ; la carte et les
+  actions utilisent alors le compte de la personne connectée.
 - Configuration par l'interface avec vérification de la connexion, réauthentification,
   reconfiguration, options, diagnostics.
 - Anglais et français.
-
-- **Carte Lovelace**, chargée automatiquement : total des non lus, arbre des dossiers et flux, derniers
-  articles, marquer comme lu et favoris ; affiche le compte de la personne connectée.
 
 ## Installation (HACS)
 

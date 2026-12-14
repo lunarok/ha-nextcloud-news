@@ -21,7 +21,7 @@ un titre pour de bon, utilisez [rename_feed](actions.md#renommer-un-flux).
 ## Capteurs par dossier
 
 Avec l'option *Capteurs par dossier*, chaque dossier de News a un capteur d'articles non lus, par
-exemple `sensor.nextcloud_news_alice_non_lus_tech` pour un dossier nommé « Tech » : son état est le
+exemple `sensor.nextcloud_news_alice_tech_unread` pour un dossier nommé « Tech » : son état est le
 nombre de non lus des flux du dossier (`measurement`), ses attributs sont `folder_id` et `feeds`
 (`title`, `unread`, non enregistré). Les capteurs des nouveaux dossiers apparaissent à la mise à jour
 suivante, ceux des dossiers supprimés sont retirés. Les flux hors dossier ne comptent que dans

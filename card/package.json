@@ -1,6 +1,6 @@
 {
   "name": "nextcloud-news-card",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Lovelace card of the Nextcloud News Home Assistant integration",
   "license": "GPL-3.0-only",

@@ -21,7 +21,7 @@
       },
       "reconfigure": {
         "title": "Reconfigure Nextcloud News",
-        "description": "Change the address, the app password or the certificate check. The username cannot change: add another account instead.",
+        "description": "Change the app password or the certificate check. The server address can only change in form (trailing slash, index.php). For another server or another username, add a new account.",
         "data": {
           "url": "Nextcloud URL",
           "username": "Username",

@@ -29,4 +29,28 @@ No. Nextcloud updates the feeds with its background jobs. The integration only r
 
 ## Several Nextcloud users?
 
-Add one account per user. Each one has its own device and entities.
+Add one account per user. Each one has its own device and entities. Link each account to its
+[person](configuration.md#link-an-account-to-a-person): the card and the actions then use the account
+of the person who is logged in.
+
+## How do I get a phone notification for a topic?
+
+Add the topic to the [keywords](configuration.md#keywords), then send the notification from an
+automation on the `nextcloud_news_keyword_found` event:
+
+```yaml
+automation:
+  - alias: "Keyword in Nextcloud News"
+    triggers:
+      - trigger: event
+        event_type: nextcloud_news_keyword_found
+    actions:
+      - action: notify.notify
+        data:
+          title: "{{ trigger.event.data.keyword }}"
+          message: "{{ trigger.event.data.item.title }}"
+          data:
+            url: "{{ trigger.event.data.item.url }}"
+```
+
+Turn off *Notify keyword matches* if you only want the phone notification.

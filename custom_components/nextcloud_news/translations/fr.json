@@ -21,7 +21,7 @@
       },
       "reconfigure": {
         "title": "Reconfigurer Nextcloud News",
-        "description": "Modifiez l'adresse, le mot de passe d'application ou la vérification du certificat. Le nom d'utilisateur ne peut pas changer : ajoutez plutôt un autre compte.",
+        "description": "Modifiez le mot de passe d'application ou la vérification du certificat. L'adresse du serveur ne peut changer que dans sa forme (barre finale, index.php). Pour un autre serveur ou un autre nom d'utilisateur, ajoutez un nouveau compte.",
         "data": {
           "url": "URL de Nextcloud",
           "username": "Nom d'utilisateur",
@@ -145,7 +145,7 @@
         "unit_of_measurement": "articles",
         "state_attributes": {
           "folder_id": {
-            "name": "ID du dossier"
+            "name": "Identifiant du dossier"
           },
           "feeds": {
             "name": "Flux"
