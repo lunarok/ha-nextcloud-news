@@ -3,6 +3,20 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.1.0 (2026-12-14)
+
+### English
+
+#### New features
+- Icon and logo of the integration, light and dark.
+- Full documentation in English and French, with YAML examples and a guide to replace REST sensors.
+
+### Français
+
+#### Nouveautés
+- Icône et logo de l'intégration, en clair et en sombre.
+- Documentation complète en anglais et en français, avec des exemples YAML et un guide pour remplacer des capteurs REST.
+
 ## 0.0.3 (2026-12-14)
 
 ### English
