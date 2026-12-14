@@ -18,7 +18,7 @@ pour marquer les articles comme lus, les mettre en favoris ou les lire dans un s
 - **Capteurs binaires** : au-dessus d'un seuil de non lus, flux en erreur (avec la dernière erreur),
   santé de News.
 - **Actions** : `mark_read` (flux, dossier, articles ou tout), `star` / `unstar`, `get_items`
-  (réponse avec titres, flux, liens, dates), `refresh`.
+  (réponse avec titres, flux, liens, dates), `rename_feed`, `refresh`.
 - **Événements** : `nextcloud_news_new_items`, `nextcloud_news_feed_error`.
 - Configuration par l'interface avec vérification de la connexion, réauthentification,
   reconfiguration, options, diagnostics.

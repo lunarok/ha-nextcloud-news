@@ -2,7 +2,8 @@
 
 🇫🇷 [Version française](../fr/actions.md)
 
-`config_entry_id` (the account) is optional on every action when there is only one account.
+`config_entry_id` (the account) is optional on every action: by default, the account
+[linked to the person](configuration.md#link-an-account-to-a-person) who runs the action, or the only account.
 Feeds and folders are given by ID or by exact title (case does not matter).
 
 ## Mark as read
@@ -84,6 +85,17 @@ script:
           message: >-
             {% for item in news['items'] %}• {{ item.title }} ({{ item.feed }})
             {% endfor %}
+```
+
+## Rename a feed
+
+`nextcloud_news.rename_feed` renames a feed in Nextcloud News itself: every app that reads News sees the new title.
+
+```yaml
+action: nextcloud_news.rename_feed
+data:
+  feed: "Articles"
+  title: "Clubic"
 ```
 
 ## Refresh

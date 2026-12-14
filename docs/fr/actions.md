@@ -2,7 +2,8 @@
 
 🇬🇧 [English version](../en/actions.md)
 
-`config_entry_id` (le compte) est facultatif sur toutes les actions quand il n'y a qu'un compte.
+`config_entry_id` (le compte) est facultatif sur toutes les actions : par défaut, le compte
+[lié à la personne](configuration.md#lier-un-compte-à-une-personne) qui lance l'action, ou le seul compte.
 Les flux et dossiers se désignent par identifiant ou par titre exact (sans tenir compte des majuscules).
 
 ## Marquer comme lu
@@ -84,6 +85,17 @@ script:
           message: >-
             {% for item in news['items'] %}• {{ item.title }} ({{ item.feed }})
             {% endfor %}
+```
+
+## Renommer un flux
+
+`nextcloud_news.rename_feed` renomme un flux dans Nextcloud News même : toutes les applications qui lisent News voient le nouveau titre.
+
+```yaml
+action: nextcloud_news.rename_feed
+data:
+  feed: "Articles"
+  title: "Clubic"
 ```
 
 ## Actualiser

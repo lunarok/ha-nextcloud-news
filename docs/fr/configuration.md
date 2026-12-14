@@ -12,6 +12,7 @@
 | Nom d'utilisateur | Votre identifiant de connexion Nextcloud. |
 | Mot de passe d'application | Voir [Installation](installation.md#créer-un-mot-de-passe-dapplication). |
 | Vérifier le certificat SSL | À désactiver seulement pour un certificat auto-signé. |
+| Personne Home Assistant | Facultatif : la personne qui lit ce compte (voir plus bas). |
 
 L'intégration vérifie le compte avant de l'enregistrer. Erreurs possibles :
 
@@ -32,9 +33,19 @@ Chaque compte est un appareil. Vous pouvez ajouter plusieurs comptes, même sur 
 |---|---|---|
 | Fréquence de mise à jour | 15 min | Temps entre deux lectures de Nextcloud News. Une mise à jour fait 4 requêtes légères. |
 | Flux les plus chargés dans le résumé | 5 | Nombre de flux dans l'attribut `summary` du capteur des flux les plus chargés. |
+| Personne Home Assistant | aucune | Personne liée au compte. |
 | Seuil d'alerte de non lus | 50 | Le capteur binaire *Au-dessus du seuil* s'allume au-delà de ce nombre d'articles non lus. |
 
 L'intégration se recharge quand les options changent.
+
+## Lier un compte à une personne
+
+Chaque compte peut être lié à un utilisateur Home Assistant, affiché avec le nom de sa personne. Alors :
+
+- les actions lancées par cette personne sans `config_entry_id` agissent sur son compte (un « tout marquer comme lu » depuis son téléphone ne touche jamais le compte de quelqu'un d'autre) ;
+- la carte Lovelace (prévue pour la 0.2) affiche le compte de la personne connectée.
+
+Une personne ne peut être liée qu'à un seul compte. Le lien se change dans les options.
 
 ## Réauthentification et reconfiguration
 

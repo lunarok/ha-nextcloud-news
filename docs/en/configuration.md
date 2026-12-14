@@ -12,6 +12,7 @@
 | Username | Your Nextcloud login name. |
 | App password | See [Installation](installation.md#create-an-app-password). |
 | Verify the SSL certificate | Turn it off only for a self-signed certificate. |
+| Home Assistant person | Optional: the person who reads this account (see below). |
 
 The integration checks the account before saving it. Possible errors:
 
@@ -32,9 +33,19 @@ Each account is one device. You can add several accounts, even on the same serve
 |---|---|---|
 | Update interval | 15 min | Time between two reads of Nextcloud News. One update makes 4 light requests. |
 | Busiest feeds in the summary | 5 | Number of feeds in the `summary` attribute of the busiest feeds sensor. |
+| Home Assistant person | none | Person linked to the account. |
 | Unread alert threshold | 50 | The *Above threshold* binary sensor turns on above this number of unread articles. |
 
 The integration reloads when the options change.
+
+## Link an account to a person
+
+Each account can be linked to a Home Assistant user, shown with the name of its person. Then:
+
+- actions run by this person without `config_entry_id` act on their account (a "mark all as read" from their phone never touches someone else's account);
+- the Lovelace card (coming in 0.2) shows the account of the person who is logged in.
+
+A person can be linked to one account only. Change the link in the options.
 
 ## Reauthentication and reconfiguration
 

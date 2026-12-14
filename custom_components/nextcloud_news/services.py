@@ -17,10 +17,12 @@ from .const import (
     SERVICE_GET_ITEMS,
     SERVICE_MARK_READ,
     SERVICE_REFRESH,
+    SERVICE_RENAME_FEED,
     SERVICE_STAR,
     SERVICE_UNSTAR,
 )
 from .coordinator import Item, NextcloudNewsConfigEntry, NextcloudNewsCoordinator
+from .users import entry_id_for_user
 
 ATTR_CONFIG_ENTRY_ID = "config_entry_id"
 ATTR_FEED = "feed"
@@ -31,6 +33,7 @@ ATTR_TYPE = "type"
 ATTR_LIMIT = "limit"
 ATTR_SINCE = "since"
 ATTR_ONLY_UNREAD = "only_unread"
+ATTR_TITLE = "title"
 
 ITEM_TYPES = ["unread", "starred", "all", "feed", "folder"]
 MAX_LIMIT = 200
@@ -64,12 +67,25 @@ GET_ITEMS_SCHEMA = vol.Schema(
     }
 )
 REFRESH_SCHEMA = vol.Schema(_ENTRY)
+RENAME_FEED_SCHEMA = vol.Schema(
+    {
+        **_ENTRY,
+        vol.Required(ATTR_FEED): _ID_OR_NAME,
+        vol.Required(ATTR_TITLE): vol.All(cv.string, vol.Strip, vol.Length(min=1, max=255)),
+    }
+)
 
 
 def _coordinator(call: ServiceCall) -> NextcloudNewsCoordinator:
-    entry: NextcloudNewsConfigEntry = service.async_get_config_entry(
-        call.hass, DOMAIN, call.data.get(ATTR_CONFIG_ENTRY_ID)
+    """Return the account of the call.
+
+    Without config_entry_id: the account linked to the calling user, else the
+    only account.
+    """
+    entry_id = call.data.get(ATTR_CONFIG_ENTRY_ID) or entry_id_for_user(
+        call.hass, call.context.user_id
     )
+    entry: NextcloudNewsConfigEntry = service.async_get_config_entry(call.hass, DOMAIN, entry_id)
     return entry.runtime_data
 
 
@@ -194,6 +210,16 @@ def _aware(value: datetime) -> datetime:
     return value
 
 
+async def _async_rename_feed(call: ServiceCall) -> None:
+    coordinator = _coordinator(call)
+    feed_id = _feed_id(coordinator, call.data[ATTR_FEED])
+    try:
+        await coordinator.client.async_rename_feed(feed_id, call.data[ATTR_TITLE])
+    except NextcloudNewsError as err:
+        raise _action_failed(err) from err
+    await coordinator.async_refresh()
+
+
 async def _async_refresh(call: ServiceCall) -> None:
     if call.data.get(ATTR_CONFIG_ENTRY_ID) is None:
         coordinators: list[Any] = [
@@ -218,3 +244,6 @@ def async_setup_services(hass: HomeAssistant) -> None:
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(DOMAIN, SERVICE_REFRESH, _async_refresh, REFRESH_SCHEMA)
+    hass.services.async_register(
+        DOMAIN, SERVICE_RENAME_FEED, _async_rename_feed, RENAME_FEED_SCHEMA
+    )

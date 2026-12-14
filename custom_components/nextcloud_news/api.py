@@ -232,6 +232,10 @@ class NextcloudNewsClient:
         """Mark all items as read."""
         await self._api("POST", "/items/read", json={"newestItemId": newest_item_id})
 
+    async def async_rename_feed(self, feed_id: int, title: str) -> None:
+        """Rename a feed in Nextcloud News."""
+        await self._api("POST", f"/feeds/{feed_id}/rename", json={"feedTitle": title})
+
     async def async_set_starred(self, item_ids: list[int], starred: bool) -> None:
         """Star or unstar items."""
         if not item_ids:

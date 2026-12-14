@@ -38,6 +38,7 @@ from .const import (
     CONF_SCAN_INTERVAL,
     CONF_THRESHOLD,
     CONF_TOP_FEEDS,
+    CONF_USER_ID,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_THRESHOLD,
     DEFAULT_TOP_FEEDS,
@@ -45,8 +46,10 @@ from .const import (
     MAX_SCAN_INTERVAL,
     MIN_NEWS_VERSION,
     MIN_SCAN_INTERVAL,
+    NO_USER,
 )
 from .coordinator import NextcloudNewsConfigEntry
+from .users import async_user_selector, user_linked_elsewhere
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -152,20 +155,29 @@ class NextcloudNewsConfigFlow(ConfigFlow, domain=DOMAIN):
         """Add an account."""
         errors: dict[str, str] = {}
         if user_input is not None:
+            user_input = dict(user_input)
+            user_id = user_input.pop(CONF_USER_ID, NO_USER)
             data = clean_input(user_input)
             if data is None:
                 errors[CONF_URL] = "invalid_url"
+            elif user_linked_elsewhere(self.hass, user_id, None):
+                errors[CONF_USER_ID] = "user_already_linked"
             else:
                 await self.async_set_unique_id(make_unique_id(data[CONF_URL], data[CONF_USERNAME]))
                 self._abort_if_unique_id_configured()
                 errors = await async_check(self.hass, data)
                 if not errors:
-                    return self.async_create_entry(title=entry_title(data), data=data)
+                    return self.async_create_entry(
+                        title=entry_title(data), data=data, options={CONF_USER_ID: user_id}
+                    )
 
+        schema = STEP_USER_DATA_SCHEMA.extend(
+            {vol.Optional(CONF_USER_ID, default=NO_USER): await async_user_selector(self.hass)}
+        )
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                STEP_USER_DATA_SCHEMA,
+                schema,
                 {k: v for k, v in (user_input or {}).items() if k != CONF_PASSWORD},
             ),
             errors=errors,
@@ -231,11 +243,18 @@ class OptionsFlowHandler(OptionsFlowWithReload):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Manage the options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data={k: int(v) for k, v in user_input.items()})
+            user_id = user_input.get(CONF_USER_ID, NO_USER)
+            if user_linked_elsewhere(self.hass, user_id, self.config_entry.entry_id):
+                errors[CONF_USER_ID] = "user_already_linked"
+            else:
+                options = {k: int(v) for k, v in user_input.items() if k != CONF_USER_ID}
+                return self.async_create_entry(data={**options, CONF_USER_ID: user_id})
 
         schema = vol.Schema(
             {
+                vol.Optional(CONF_USER_ID, default=NO_USER): await async_user_selector(self.hass),
                 vol.Required(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): NumberSelector(
                     NumberSelectorConfig(
                         min=MIN_SCAN_INTERVAL,
@@ -255,5 +274,8 @@ class OptionsFlowHandler(OptionsFlowWithReload):
         )
         return self.async_show_form(
             step_id="init",
-            data_schema=self.add_suggested_values_to_schema(schema, self.config_entry.options),
+            data_schema=self.add_suggested_values_to_schema(
+                schema, user_input or self.config_entry.options
+            ),
+            errors=errors,
         )

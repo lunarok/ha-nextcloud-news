@@ -6,6 +6,7 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME, CONF_VERIFY_SSL
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.selector import SelectSelector
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -15,6 +16,7 @@ from custom_components.nextcloud_news.const import (
     CONF_SCAN_INTERVAL,
     CONF_THRESHOLD,
     CONF_TOP_FEEDS,
+    CONF_USER_ID,
     DOMAIN,
 )
 
@@ -205,6 +207,7 @@ async def test_options(hass: HomeAssistant, mock_config_entry: MockConfigEntry) 
         CONF_SCAN_INTERVAL: 30,
         CONF_TOP_FEEDS: 3,
         CONF_THRESHOLD: 10,
+        CONF_USER_ID: "",
     }
 
 
@@ -221,3 +224,58 @@ async def test_options(hass: HomeAssistant, mock_config_entry: MockConfigEntry) 
 )
 def test_normalize_url(url: str, expected: str) -> None:
     assert normalize_url(url) == expected
+
+
+async def _user_options(hass: HomeAssistant, schema) -> list[dict]:
+    selector = next(v for k, v in schema.schema.items() if k == CONF_USER_ID)
+    assert isinstance(selector, SelectSelector)
+    return selector.config["options"]
+
+
+@pytest.mark.usefixtures("news_api")
+async def test_user_flow_links_a_person(
+    hass: HomeAssistant, mock_setup_entry: AsyncMock, hass_admin_user
+) -> None:
+    hass.states.async_set(
+        "person.alice", "home", {"user_id": hass_admin_user.id, "friendly_name": "Alice"}
+    )
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    options = await _user_options(hass, result["data_schema"])
+    assert {"value": hass_admin_user.id, "label": "Alice"} in options
+    assert options[0]["value"] == ""
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_USER_ID: hass_admin_user.id}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == ENTRY_DATA
+    assert result["options"] == {CONF_USER_ID: hass_admin_user.id}
+
+    # The same person cannot be linked to a second account.
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {**USER_INPUT, CONF_USERNAME: "bob", CONF_USER_ID: hass_admin_user.id},
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_USER_ID: "user_already_linked"}
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_options_user_already_linked(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, hass_admin_user
+) -> None:
+    MockConfigEntry(
+        domain=DOMAIN, unique_id="other", options={CONF_USER_ID: hass_admin_user.id}
+    ).add_to_hass(hass)
+    mock_config_entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    user_input = {
+        CONF_USER_ID: hass_admin_user.id,
+        CONF_SCAN_INTERVAL: 15,
+        CONF_TOP_FEEDS: 5,
+        CONF_THRESHOLD: 50,
+    }
+    result = await hass.config_entries.options.async_configure(result["flow_id"], user_input)
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_USER_ID: "user_already_linked"}
