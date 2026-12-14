@@ -10,7 +10,7 @@
           "password": "App password"
         },
         "data_description": {
-          "url": "Address of your Nextcloud server, for example https://cloud.example.com.",
+          "url": "Address of your Nextcloud server, for example {example_url}.",
           "username": "Your Nextcloud username.",
           "password": "An app password created in Nextcloud for Home Assistant."
         }

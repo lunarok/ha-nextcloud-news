@@ -73,4 +73,5 @@ class NextcloudNewsConfigFlow(ConfigFlow, domain=DOMAIN):
                 {k: v for k, v in (user_input or {}).items() if k != CONF_PASSWORD},
             ),
             errors=errors,
+            description_placeholders={"example_url": "https://cloud.example.com"},
         )
