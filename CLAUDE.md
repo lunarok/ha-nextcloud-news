@@ -59,6 +59,15 @@ Nextcloud GmbH; do not use the Nextcloud logo.
   (`actions/checkout@v7`, `actions/setup-python@v7`). Never pass PR text into a
   shell command directly: go through `env:`.
 
+## Icon, logo and documentation
+
+- Sources: `docs/brand/*.svg` (original artwork). PNG exports live in
+  `custom_components/nextcloud_news/brand/` (`icon.png` 256 px, `icon@2x.png`
+  512 px, `logo.png` 128 px high, `logo@2x.png` 256 px high, `dark_logo*`).
+  Re-export them when the SVG changes.
+- User documentation: `docs/en/` and `docs/fr/`, same pages in both languages.
+  Update both with every user-facing change.
+
 ## Commands
 
 ```bash
@@ -72,7 +81,5 @@ python .github/scripts/ci_checks.py version
 
 ## To do when the related feature lands
 
-- Icon and logo (0.1): add the `brand/` folder of the integration, then remove
-  `ignore: brands` from the HACS job in `ci.yml`.
 - Lovelace card (0.2): build and test it in `ci.yml`, build it in `release.yml`
   before the zip (add `actions/setup-node` at its current major version).
