@@ -1,0 +1,63 @@
+name: PR rules
+
+# Rules on the pull request itself: release notes, version bump, no link to a
+# Claude conversation. Runs again when the description or the labels change.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: pr-rules-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  no-claude-links:
+    name: No link to a Claude conversation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check PR title, description and commit messages
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git log -z --format='%H%n%B' "$BASE_SHA..$HEAD_SHA" > "$RUNNER_TEMP/commits"
+          COMMITS_FILE="$RUNNER_TEMP/commits" python3 .github/scripts/ci_checks.py no-claude-links
+
+  release-notes:
+    name: Release notes (English and French)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the English and Français sections
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-release') }}
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 .github/scripts/ci_checks.py notes-check
+      - name: Skipped (no-release label)
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'no-release') }}
+        run: echo "::notice::Label no-release, no release notes required, no release on merge."
+
+  version:
+    name: Version bump
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Check that manifest.json is above the latest tag
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-release') }}
+        run: python3 .github/scripts/ci_checks.py version
+      - name: Skipped (no-release label)
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'no-release') }}
+        run: echo "::notice::Label no-release, no version bump required, no release on merge."

@@ -1,0 +1,72 @@
+name: Release
+
+# Reusable: called by release-on-merge, and run on a release published by hand.
+on:
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag (vX.Y.Z)
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (vX.Y.Z)
+        required: true
+        type: string
+
+concurrency:
+  group: release-assets-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  assets:
+    name: Zip and changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - name: Check that the tag matches manifest.json
+        run: python3 .github/scripts/ci_checks.py tag-matches "$TAG"
+
+      # The Lovelace card is built here once it exists (0.2).
+
+      - name: Build nextcloud_news.zip
+        run: |
+          cd custom_components/nextcloud_news
+          zip -r -X "$GITHUB_WORKSPACE/nextcloud_news.zip" . -x '*__pycache__*' '*.pyc'
+          unzip -l "$GITHUB_WORKSPACE/nextcloud_news.zip"
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" nextcloud_news.zip --clobber
+
+      - name: Add the release notes to CHANGELOG.md on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+          # Drop the trailing "_Pull request #n_" line.
+          sed -i '/^_Pull request #[0-9]*_$/d' "$RUNNER_TEMP/notes.md"
+          git fetch --depth=1 origin main
+          git switch -C changelog-update FETCH_HEAD
+          python3 .github/scripts/ci_checks.py changelog "${TAG#v}" "$RUNNER_TEMP/notes.md"
+          if git diff --quiet -- CHANGELOG.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "Update CHANGELOG.md for $TAG"
+          git push origin HEAD:main

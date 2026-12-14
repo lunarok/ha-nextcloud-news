@@ -1,0 +1,64 @@
+name: Release on merge
+
+# Every pull request merged into main is released, unless it has the
+# no-release label. A release created with GITHUB_TOKEN does not trigger
+# "on: release" workflows, so the release workflow is called directly.
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  create-release:
+    name: Create tag and release
+    if: >-
+      github.event.pull_request.merged == true &&
+      !contains(github.event.pull_request.labels.*.name, 'no-release')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Create the release from the PR notes
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("custom_components/nextcloud_news/manifest.json"))["version"])')"
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::Tag $tag already exists: bump the version in manifest.json."
+            exit 1
+          fi
+          python3 .github/scripts/ci_checks.py notes-extract > "$RUNNER_TEMP/notes.md"
+          printf '\n_Pull request #%s_\n' "$PR_NUMBER" >> "$RUNNER_TEMP/notes.md"
+          prerelease=""
+          case "$version" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$tag" --target "$MERGE_SHA" --title "$tag" \
+            --notes-file "$RUNNER_TEMP/notes.md" $prerelease
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Build release assets
+    needs: create-release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.create-release.outputs.tag }}
