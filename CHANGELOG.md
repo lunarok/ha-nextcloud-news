@@ -3,6 +3,24 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.3.0 (2026-12-14)
+
+### English
+
+#### New features
+
+- Option **Folder sensors**: one unread articles sensor per News folder, added and removed with the folders.
+- Option **Keywords**: words watched in the titles of new unread articles (whole words, case and accents ignored). Each match fires `nextcloud_news_keyword_found` and, unless turned off, a notification lists the matching articles.
+- **Repairs**: a feed failing at least *Feed error threshold* times (10 by default) shows up in Settings → Repairs with its address, its last error and a link to News. The repair goes away once the feed works again.
+
+### Français
+
+#### Nouveautés
+
+- Option **Capteurs par dossier** : un capteur d'articles non lus par dossier de News, ajouté et retiré avec les dossiers.
+- Option **Mots-clés** : mots surveillés dans le titre des nouveaux articles non lus (mots entiers, sans tenir compte de la casse ni des accents). Chaque mot trouvé émet `nextcloud_news_keyword_found` et, sauf si c'est désactivé, une notification liste les articles trouvés.
+- **Réparations** : un flux qui échoue au moins *Seuil d'erreurs d'un flux* fois (10 par défaut) apparaît dans Paramètres → Réparations avec son adresse, sa dernière erreur et un lien vers News. La réparation disparaît dès que le flux refonctionne.
+
 ## 0.2.0 (2026-12-14)
 
 ### English
