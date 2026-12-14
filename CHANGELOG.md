@@ -3,6 +3,22 @@
 All notable changes, in English and French.
 Toutes les évolutions notables, en anglais et en français.
 
+## 0.0.3 (2026-12-14)
+
+### English
+
+#### New features
+- Actions: mark as read (a feed, a folder, articles or everything), star and unstar articles, get articles (for a morning summary with titles), refresh now.
+- Events when new unread articles arrive and when a feed starts failing.
+- Latest article sensor, with its feed, link, author and date.
+
+### Français
+
+#### Nouveautés
+- Actions : marquer comme lu (un flux, un dossier, des articles ou tout), mettre en favori et retirer des favoris, lire des articles (pour un résumé du matin avec les titres), actualiser tout de suite.
+- Événements à l'arrivée de nouveaux articles non lus et quand un flux commence à échouer.
+- Capteur du dernier article, avec son flux, son lien, son auteur et sa date.
+
 ## 0.0.2 (2026-12-14)
 
 ### English
